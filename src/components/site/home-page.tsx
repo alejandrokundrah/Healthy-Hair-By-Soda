@@ -50,12 +50,22 @@ import { cn } from "@/lib/utils";
 
 const heroImage = "/images/botanic-shampoo.png";
 const spotlightImage = "/images/hydrating-spray.png";
-const salonImage = "/images/botanical-oil.png";
+// Photo: Adam Winger, https://unsplash.com/photos/hairstylist-blow-drying-client-hair-FkAZqQJTbXM
+const salonImage =
+  "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?fm=jpg&q=75&w=1200&auto=format&fit=crop";
 const editorialImage = "/images/whipped-hair-butter.png";
-const curlsImage = "/images/whipped-hair-butter.png";
-const frizzImage = "/images/hydrating-spray.png";
-const damageImage = "/images/miracle-oil.png";
-const colorImage = "/images/botanic-shampoo.png";
+// Photo: Ivan Aviles, https://unsplash.com/photos/a-woman-with-curly-hair-posing-for-a-picture-z9r0fPD-z0U
+const curlsImage =
+  "https://images.unsplash.com/photo-1739825353871-2b9c6716142a?fm=jpg&q=75&w=1200&auto=format&fit=crop";
+// Photo: Joel Muniz, https://unsplash.com/photos/a-woman-with-her-hair-blowing-in-the-wind-2rfjER8oSrw
+const frizzImage =
+  "https://images.unsplash.com/photo-1704311167385-e42095130238?fm=jpg&q=75&w=1200&auto=format&fit=crop";
+// Photo: Sasun Bughdaryan, https://unsplash.com/photos/woman-examining-split-ends-of-hair-with-magnifying-glass-SVj9PxypDtc
+const damageImage =
+  "https://images.unsplash.com/photo-1769029257460-7052dc5c1731?fm=jpg&q=75&w=1200&auto=format&fit=crop";
+// Photo: Elisaveta Bunduche, https://unsplash.com/photos/woman-shaking-head-with-vibrant-orange-hair-_HeMXvG5zW4
+const colorImage =
+  "https://images.unsplash.com/photo-1778500505353-6b0105cd6a8c?fm=jpg&q=75&w=1200&auto=format&fit=crop";
 
 const concerns = [
   {
@@ -695,9 +705,9 @@ export function HomePage() {
               <article className="relative min-h-[280px] overflow-hidden rounded-3xl">
                 <img
                   src={salonImage}
-                  alt="Hair By Soda Macérat Huileux"
+                  alt="Hairstylist blow-drying a client’s hair"
                   loading="lazy"
-                  className="absolute inset-0 h-full w-full bg-blush object-contain object-right p-6"
+                  className="absolute inset-0 h-full w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-linear-to-r from-foreground/70 to-transparent" />
                 <div className="relative z-10 flex h-full max-w-[14rem] flex-col justify-end p-7 text-primary-foreground">
@@ -734,7 +744,7 @@ export function HomePage() {
                       src={concern.image}
                       alt={concern.title}
                       loading="lazy"
-                      className="h-full w-full bg-secondary object-contain p-4 transition duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
                   </div>
                   <div className="flex items-start justify-between gap-3 pt-4">
@@ -875,7 +885,13 @@ export function HomePage() {
                       src={story.image}
                       alt=""
                       loading="lazy"
-                      className="h-full w-full bg-secondary object-contain p-4 transition duration-500 hover:scale-105"
+                      className={cn(
+                        "h-full w-full",
+                        story.image === salonImage
+                          ? "object-cover"
+                          : "bg-secondary object-contain p-4",
+                        "transition duration-500 hover:scale-105",
+                      )}
                     />
                   </div>
                   <div className="pt-5">
@@ -954,7 +970,11 @@ export function HomePage() {
                   className: "bg-butter",
                   alt: "Hair By Soda whipped hair butter",
                 },
-                { image: salonImage, className: "bg-mint", alt: "Hair By Soda Macérat Huileux" },
+                {
+                  image: products[0]?.image,
+                  className: "bg-mint",
+                  alt: "Hair By Soda Macérat Huileux",
+                },
               ].map((tile) => (
                 <div
                   key={tile.alt}
