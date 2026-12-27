@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "@fontsource/gloock/400.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -13,6 +14,7 @@
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: "Gloock", Georgia, serif;
   --font-display: "Cormorant Garamond", Georgia, serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -35,6 +37,8 @@
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
   --color-plum: var(--plum);
+  --color-plum-deep: var(--plum-deep);
+  --color-orchid-soft: var(--orchid-soft);
   --color-plum-foreground: var(--plum-foreground);
   --color-lilac: var(--lilac);
   --color-peach: var(--peach);
@@ -171,4 +175,23 @@
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Product page palette. */
+.theme-orchid {
+  --primary: #9f4e95;
+  --primary-foreground: #ffffff;
+  --ring: #9f4e95;
+  --secondary: #f3e9f7;
+  --accent: #e3bddd;
+  --accent-foreground: #2c152a;
+  --muted: #f5f5f5;
+  --muted-foreground: #6b6b6b;
+  --foreground: #1f1a1f;
+  --border: #e6dfe5;
+  --plum: #2c152a;
+  --plum-deep: #54284c;
+  --plum-foreground: #ffffff;
+  --orchid-soft: #ce98c9;
+  --orchid-dot: #c58bc0;
 }

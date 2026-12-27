@@ -1,16 +1,22 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
-  Check,
+  ArrowUpRight,
+  ChevronDown,
+  ChevronLeft,
   ChevronRight,
+  ChevronUp,
   Heart,
+  Instagram,
   Minus,
+  Music2,
   Plus,
+  Search,
   ShoppingBag,
-  ZoomIn,
+  X,
 } from "lucide-react";
-import { DropletArt, HerbArt, LotusIcon, ShowerArt } from "@/components/site/ritual-icons";
+import { DropletArt, HerbArt, ShowerArt } from "@/components/site/ritual-icons";
 import { BrandLogo } from "@/components/site/brand-logo";
 import { SenegalFlag } from "@/components/site/senegal-flag";
 import { useShop } from "@/components/site/shop-context";
@@ -39,14 +45,66 @@ import { addCartLine, getCartCount, getCartSubtotal, setCartLineQuantity } from 
 import { products, formatPrice, type Product } from "@/lib/products";
 import { cn } from "@/lib/utils";
 
+// Close-ups of the single packshot we have for each product.
+const views = [
+  { label: "Produit entier", zoom: "" },
+  { label: "Étiquette", zoom: "scale-[1.8]" },
+  { label: "Bouchon", zoom: "scale-[2] origin-top" },
+  { label: "Base", zoom: "scale-[2] origin-bottom" },
+];
+
+const careSteps = [
+  {
+    title: "Nettoyer",
+    Art: ShowerArt,
+    text: "Appliquez le shampoing sur le cuir chevelu. Le Shampoing Botanic élimine les résidus du quotidien.",
+  },
+  {
+    title: "Hydrater",
+    Art: DropletArt,
+    text: "Gardez vos longueurs souples avec le Spray Hydratant et le Beurre Fouetté Capillaire.",
+  },
+  {
+    title: "Nourrir",
+    Art: HerbArt,
+    text: "Complétez votre routine avec le Macérat Huileux et le Miracle Oil.",
+  },
+];
+
+const socialLinks = [
+  { label: "Instagram", href: "https://www.instagram.com/soda_hair_99", icon: Instagram },
+  { label: "TikTok", href: "https://www.tiktok.com/@soda_hair", icon: Music2 },
+];
+
+function Heading({ children }: { children: string }) {
+  return (
+    <h2 className="mx-auto max-w-3xl text-center font-editorial text-4xl leading-[1.05] tracking-tight text-primary uppercase sm:text-6xl">
+      {children}
+    </h2>
+  );
+}
+
 export function ProductPage({ product }: { product: Product }) {
   const { cart, setCart } = useShop();
   const [quantity, setQuantity] = useState(1);
   const [bagOpen, setBagOpen] = useState(false);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [zoomOpen, setZoomOpen] = useState(false);
-  const [detail, setDetail] = useState(false);
-  const [favorite, setFavorite] = useState(false);
+  const [view, setView] = useState(0);
+  const [wishlist, setWishlist] = useState<string[]>([]);
+  const [bannerOpen, setBannerOpen] = useState(true);
+  const [query, setQuery] = useState("");
+  const scroller = useRef<HTMLDivElement>(null);
+  const favorite = wishlist.includes(product.id);
+  const toggleWishlist = (id: string) =>
+    setWishlist((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]));
+  const results = query.trim()
+    ? products.filter((item) =>
+        `${item.name} ${item.category}`.toLowerCase().includes(query.trim().toLowerCase()),
+      )
+    : [];
+  const scroll = (direction: number) =>
+    scroller.current?.scrollBy({ left: direction * 320, behavior: "smooth" });
   const count = getCartCount(cart);
   const subtotal = getCartSubtotal(cart, products);
   const recommendations = products.filter((item) => item.id !== product.id);
@@ -84,374 +142,480 @@ export function ProductPage({ product }: { product: Product }) {
     },
   ];
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <div className="bg-plum px-4 py-2 text-center text-[0.65rem] font-semibold tracking-[0.16em] text-plum-foreground uppercase">
-        Vos cheveux, votre rituel · Hair By Soda
-      </div>
-      <header className="border-b border-border">
-        <div className="mx-auto grid max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-5 sm:px-8">
-          <Link to="/" className="text-xs font-semibold hover:text-primary">
-            Boutique
+    <div className="theme-orchid min-h-screen overflow-x-clip bg-white text-foreground">
+      {bannerOpen && (
+        <div className="relative rounded-b-xl bg-plum px-10 py-3 text-center text-xs font-medium text-plum-foreground">
+          Des soins de salon, pensés pour vous
+          <Link to="/" className="ml-4 inline-flex items-center gap-1 underline underline-offset-4">
+            Voir la boutique <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
-          <Link
-            to="/"
-            aria-label="Accueil Hair By Soda"
-            className="flex items-center gap-2 text-primary"
+          <button
+            type="button"
+            aria-label="Fermer l’annonce"
+            onClick={() => setBannerOpen(false)}
+            className="absolute top-1/2 right-4 -translate-y-1/2 cursor-pointer p-1 opacity-70 hover:opacity-100"
           >
-            <BrandLogo />
-            <SenegalFlag />
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+      )}
+      <header className="mx-auto grid max-w-[1320px] grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-5 sm:px-6">
+        <nav aria-label="Navigation principale" className="flex items-center text-sm">
+          <Link to="/" className="rounded-full bg-primary px-4 py-2 text-primary-foreground">
+            Accueil
           </Link>
-          <Button
-            variant="ghost"
-            size="icon"
-            className="relative justify-self-end rounded-full"
+          {[
+            { label: "Boutique", hash: "bestsellers" },
+            { label: "Journal", hash: "journal" },
+            { label: "À propos", hash: "about" },
+          ].map((item) => (
+            <Link
+              key={item.hash}
+              to="/"
+              hash={item.hash}
+              className="hidden border-r border-border px-4 text-muted-foreground last:border-0 hover:text-primary lg:block"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+        <Link to="/" aria-label="Accueil Hair By Soda" className="flex items-center gap-2">
+          <BrandLogo />
+          <SenegalFlag />
+        </Link>
+        <div className="flex items-center justify-end gap-2">
+          <div className="relative hidden md:block">
+            <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              aria-label="Rechercher un produit"
+              placeholder="Rechercher…"
+              className="h-10 w-40 rounded-full bg-muted pr-3 pl-9 text-xs outline-none focus:ring-2 focus:ring-ring"
+            />
+            {query.trim() && (
+              <div className="absolute top-12 right-0 z-30 w-64 rounded-2xl border border-border bg-white p-2 shadow-lg">
+                {results.length === 0 && (
+                  <p className="p-3 text-xs text-muted-foreground">Aucun résultat.</p>
+                )}
+                {results.map((item) => (
+                  <Link
+                    key={item.id}
+                    to="/products/$productId"
+                    params={{ productId: item.id }}
+                    onClick={() => setQuery("")}
+                    className="block rounded-xl p-3 text-sm hover:bg-muted"
+                  >
+                    {item.name}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+          <button
+            type="button"
             onClick={() => setBagOpen(true)}
             aria-label={`Ouvrir le panier (${count} articles)`}
+            className="relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-muted"
           >
-            <ShoppingBag />
+            <ShoppingBag className="h-4 w-4" />
             {count > 0 && (
-              <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[0.6rem] text-primary-foreground">
+              <span className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[0.6rem] text-primary-foreground">
                 {count}
               </span>
             )}
-          </Button>
+          </button>
         </div>
       </header>
       <main>
-        <section className="mx-auto max-w-7xl px-4 pt-8 pb-16 sm:px-8 lg:pt-12 lg:pb-24">
-          <nav
-            aria-label="Fil d’Ariane"
-            className="mb-7 flex flex-wrap items-center gap-2 text-xs text-muted-foreground"
-          >
-            <Link to="/" className="hover:text-primary">
-              Accueil
-            </Link>
-            <ChevronRight className="h-3 w-3" />
-            <Link to="/" className="hover:text-primary">
-              Boutique
-            </Link>
-            <ChevronRight className="h-3 w-3" />
-            <span className="text-foreground">{product.name}</span>
-          </nav>
-          <div className="grid gap-9 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-            <div className="flex flex-col-reverse gap-3 sm:flex-row">
-              <div className="flex gap-3 sm:flex-col">
-                {[false, true].map((isDetail) => (
-                  <button
-                    key={String(isDetail)}
-                    type="button"
-                    aria-label={isDetail ? "Voir l’étiquette" : "Voir le produit entier"}
-                    aria-pressed={detail === isDetail}
-                    onClick={() => setDetail(isDetail)}
-                    className={cn(
-                      "h-20 w-16 shrink-0 overflow-hidden rounded-xl border bg-secondary p-2 transition",
-                      detail === isDetail ? "border-primary ring-1 ring-primary" : "border-border",
-                    )}
-                  >
-                    <img
-                      src={product.image}
-                      alt=""
-                      className={cn("h-full w-full object-contain", isDetail && "scale-[1.7]")}
-                    />
-                  </button>
-                ))}
-              </div>
+        <section className="mx-auto grid max-w-[1320px] gap-8 px-4 pt-6 pb-20 sm:px-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-12">
+          <div className="flex min-w-0 flex-col-reverse gap-3 self-start sm:flex-row sm:gap-6">
+            <div className="flex items-center gap-3 sm:flex-col">
               <button
                 type="button"
-                onClick={() => setZoomOpen(true)}
-                aria-label={`Agrandir l’image de ${product.name}`}
-                className="relative flex aspect-[4/5] min-w-0 flex-1 items-center justify-center overflow-hidden rounded-3xl bg-secondary p-10"
+                aria-label="Vue précédente"
+                onClick={() => setView((view + views.length - 1) % views.length)}
+                className="hidden cursor-pointer p-2 sm:block"
               >
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  width={600}
-                  height={800}
-                  fetchPriority="high"
-                  className={cn(
-                    "h-full max-h-[530px] w-full object-contain transition-transform duration-300",
-                    detail && "scale-[1.8]",
-                  )}
-                />
-                <span className="absolute right-4 bottom-4 rounded-full bg-background p-3 text-primary">
-                  <ZoomIn className="h-4 w-4" />
-                </span>
+                <ChevronUp />
               </button>
-            </div>
-            <div className="lg:pt-5">
-              <p className="text-xs font-bold tracking-[0.19em] text-primary uppercase">
-                {product.category}
-              </p>
-              <div className="mt-3 flex items-start justify-between gap-3">
-                <h1 className="font-display text-4xl leading-tight font-medium text-primary sm:text-5xl">
-                  {product.name}
-                </h1>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="shrink-0 rounded-full"
-                  aria-label="Ajouter aux favoris"
-                  aria-pressed={favorite}
-                  onClick={() => setFavorite(!favorite)}
-                >
-                  <Heart className={favorite ? "fill-primary text-primary" : ""} />
-                </Button>
-              </div>
-              <p className="mt-5 max-w-lg text-sm leading-7 text-muted-foreground">
-                {product.description}
-              </p>
-              <div className="mt-6 border-y border-border py-5">
-                <p className="text-xs text-muted-foreground">Prix</p>
-                <p className="mt-1 text-2xl font-bold">{formatPrice(product.price)}</p>
-                <p className="mt-1 text-[0.7rem] text-muted-foreground">
-                  Prix indicatif · Aperçu de la boutique
-                </p>
-              </div>
-              <p className="mt-6 text-xs font-semibold">Format</p>
-              <span className="mt-3 inline-flex rounded-full bg-primary px-5 py-2 text-xs font-semibold text-primary-foreground">
-                {product.size}
-              </span>
-              <p className="mt-7 text-xs font-semibold">Quantité</p>
-              <div className="mt-3 flex gap-3">
-                <div className="flex shrink-0 items-center rounded-full border border-border">
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="rounded-full"
-                    disabled={quantity === 1}
-                    onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                    aria-label="Diminuer la quantité"
-                  >
-                    <Minus className="h-3 w-3" />
-                  </Button>
-                  <output aria-label="Quantité choisie" className="w-7 text-center text-sm">
-                    {quantity}
-                  </output>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="rounded-full"
-                    onClick={() => setQuantity(quantity + 1)}
-                    aria-label="Augmenter la quantité"
-                  >
-                    <Plus className="h-3 w-3" />
-                  </Button>
-                </div>
-                <Button
-                  variant="outline"
-                  className="h-10 flex-1 rounded-full border-primary text-primary"
-                  onClick={() => {
-                    add();
-                    setBagOpen(true);
-                  }}
-                >
-                  Ajouter au panier <ShoppingBag className="h-4 w-4" />
-                </Button>
-              </div>
-              <Button
-                className="mt-3 w-full rounded-full"
-                onClick={() => {
-                  add();
-                  setPreviewOpen(true);
-                }}
-              >
-                Aperçu de la commande <ArrowRight className="h-4 w-4" />
-              </Button>
-              <div className="mt-6 flex flex-wrap gap-5 text-xs text-muted-foreground">
-                <span className="flex items-center gap-2">
-                  <Check className="h-4 w-4 text-primary" />
-                  Le format choisi
-                </span>
-                <span className="flex items-center gap-2">
-                  <LotusIcon className="h-4 w-4 text-primary" />
-                  Pensé pour votre routine
-                </span>
-              </div>
-              <Accordion type="single" collapsible className="mt-7">
-                <AccordionItem value="details">
-                  <AccordionTrigger>Détails du produit</AccordionTrigger>
-                  <AccordionContent className="leading-6 text-muted-foreground">
-                    {product.description} Contenance : {product.size}. Consultez l’emballage pour le
-                    mode d’emploi et les précautions.
-                  </AccordionContent>
-                </AccordionItem>
-                <AccordionItem value="delivery">
-                  <AccordionTrigger>Livraison et retours</AccordionTrigger>
-                  <AccordionContent className="leading-6 text-muted-foreground">
-                    Les zones et frais de livraison et les conditions de retour seront confirmés
-                    avant l’ouverture des commandes. Aucune commande ni aucun paiement n’est traité
-                    sur cet aperçu.
-                  </AccordionContent>
-                </AccordionItem>
-              </Accordion>
-            </div>
-          </div>
-        </section>
-        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-8">
-          <h2 className="text-center font-display text-4xl text-primary sm:text-5xl">
-            Les préférés de nos clientes
-          </h2>
-          <p className="mt-3 text-center text-sm text-muted-foreground">
-            Découvrez le reste de votre rituel Hair By Soda.
-          </p>
-          <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {recommendations.map((item) => (
-              <article key={item.id}>
-                <Link
-                  to="/products/$productId"
-                  params={{ productId: item.id }}
-                  aria-label={`Voir ${item.name}`}
-                  className="block aspect-[4/5] overflow-hidden rounded-2xl border border-border bg-secondary/40 p-5"
+              {views.map((item, index) => (
+                <button
+                  key={item.label}
+                  type="button"
+                  aria-label={item.label}
+                  aria-pressed={view === index}
+                  onClick={() => setView(index)}
+                  className={cn(
+                    "aspect-square w-16 cursor-pointer overflow-hidden rounded-2xl border-2 bg-secondary sm:w-24",
+                    view === index ? "border-primary" : "border-transparent",
+                  )}
                 >
                   <img
-                    src={item.image}
-                    alt={item.name}
-                    loading="lazy"
-                    width={400}
-                    height={500}
-                    className="h-full w-full object-contain transition-transform hover:scale-105"
+                    src={product.image}
+                    alt=""
+                    className={cn("h-full w-full object-contain p-1", item.zoom)}
                   />
-                </Link>
-                <p className="mt-4 text-[0.6rem] font-bold tracking-[0.14em] text-primary uppercase">
-                  {item.category}
-                </p>
-                <Link
-                  to="/products/$productId"
-                  params={{ productId: item.id }}
-                  className="mt-1 block font-display text-xl font-semibold"
+                </button>
+              ))}
+              <button
+                type="button"
+                aria-label="Vue suivante"
+                onClick={() => setView((view + 1) % views.length)}
+                className="hidden cursor-pointer p-2 sm:block"
+              >
+                <ChevronDown />
+              </button>
+            </div>
+            <button
+              type="button"
+              onClick={() => setZoomOpen(true)}
+              aria-label={`Agrandir l’image de ${product.name}`}
+              className="aspect-square min-w-0 flex-1 cursor-zoom-in overflow-hidden rounded-[1.75rem] bg-secondary"
+            >
+              <img
+                src={product.image}
+                alt={product.name}
+                width={600}
+                height={600}
+                fetchPriority="high"
+                className={cn(
+                  "h-full w-full object-contain p-8 transition-transform duration-300",
+                  views[view]?.zoom,
+                )}
+              />
+            </button>
+          </div>
+          <div>
+            <nav aria-label="Fil d’Ariane" className="flex flex-wrap items-center gap-3 text-sm">
+              <Link to="/" className="hover:text-primary">
+                Accueil
+              </Link>
+              <ChevronRight className="h-3 w-3" />
+              <span>{product.category}</span>
+              <ChevronRight className="h-3 w-3" />
+              <strong>{product.name}</strong>
+            </nav>
+            <div className="mt-5 flex items-start justify-between gap-3">
+              <h1 className="text-4xl font-medium text-primary sm:text-5xl">{product.name}</h1>
+              <button
+                type="button"
+                aria-label="Ajouter aux favoris"
+                aria-pressed={favorite}
+                onClick={() => toggleWishlist(product.id)}
+                className="shrink-0 cursor-pointer p-2 text-primary"
+              >
+                <Heart className={cn(favorite && "fill-primary")} />
+              </button>
+            </div>
+            <p className="mt-7 text-lg">Prix</p>
+            <p className="mt-1 text-2xl font-semibold">{formatPrice(product.price)}</p>
+            <p className="mt-4 text-sm text-muted-foreground">
+              Prix indicatif. Les frais de livraison seront confirmés avant l’ouverture des
+              commandes.
+            </p>
+            <p className="mt-6 text-lg">Format :</p>
+            <span className="mt-3 inline-flex rounded-full bg-primary px-5 py-3 text-sm text-primary-foreground">
+              {product.size}
+            </span>
+            <p className="mt-6 text-sm leading-6">{product.description}</p>
+            <p className="mt-8 text-sm font-semibold">Quantité</p>
+            <div className="mt-3 flex flex-wrap gap-3">
+              <div className="flex h-11 items-center overflow-hidden rounded-full border border-border">
+                <button
+                  type="button"
+                  aria-label="Augmenter la quantité"
+                  onClick={() => setQuantity(quantity + 1)}
+                  className="h-full cursor-pointer px-4"
                 >
-                  {item.name}
-                </Link>
-                <p className="mt-2 text-sm font-semibold">
-                  {formatPrice(item.price)}{" "}
-                  <span className="ml-2 text-xs font-normal text-muted-foreground">
-                    {item.size}
-                  </span>
-                </p>
+                  <Plus className="h-4 w-4" />
+                </button>
+                <output
+                  aria-label="Quantité choisie"
+                  className="flex h-full w-14 items-center justify-center border-x border-border text-primary"
+                >
+                  {quantity}
+                </output>
+                <button
+                  type="button"
+                  aria-label="Diminuer la quantité"
+                  disabled={quantity === 1}
+                  onClick={() => setQuantity(quantity - 1)}
+                  className="h-full cursor-pointer px-4 disabled:opacity-40"
+                >
+                  <Minus className="h-4 w-4" />
+                </button>
+              </div>
+              <Button
+                variant="outline"
+                className="h-11 min-w-44 flex-1 rounded-full border-primary"
+                onClick={() => {
+                  add();
+                  setBagOpen(true);
+                }}
+              >
+                Ajouter au panier
+              </Button>
+            </div>
+            <Button
+              className="mt-4 h-12 w-full rounded-full"
+              onClick={() => {
+                add();
+                setPreviewOpen(true);
+              }}
+            >
+              Aperçu de la commande <ShoppingBag className="h-4 w-4" />
+            </Button>
+            <p className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-1 text-base">
+              <span>Soins inspirés des salons</span>
+              <span aria-hidden="true">•</span>
+              <span>Prix en FCFA</span>
+            </p>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-[1320px] px-4 py-16 sm:px-6">
+          <Heading>Les préférés de nos clientes</Heading>
+          <p className="mt-4 text-center text-muted-foreground">Le reste de votre rituel.</p>
+          <div className="relative mt-10">
+            <div ref={scroller} className="no-scrollbar flex snap-x gap-4 overflow-x-auto pb-2">
+              {recommendations.map((item) => (
+                <article
+                  key={item.id}
+                  className="w-[75vw] max-w-[300px] shrink-0 snap-start rounded-2xl bg-muted p-1 lg:w-[calc((100%-3rem)/4)] lg:max-w-none"
+                >
+                  <div className="relative rounded-xl bg-white">
+                    {item.badge && (
+                      <span className="absolute top-3 left-3 z-10 rounded-full bg-accent px-3 py-1 text-[0.65rem]">
+                        {item.badge}
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      aria-label={`Ajouter ${item.name} aux favoris`}
+                      aria-pressed={wishlist.includes(item.id)}
+                      onClick={() => toggleWishlist(item.id)}
+                      className="absolute top-2 right-2 z-10 cursor-pointer p-2 text-primary"
+                    >
+                      <Heart
+                        className={cn("h-4 w-4", wishlist.includes(item.id) && "fill-primary")}
+                      />
+                    </button>
+                    <Link
+                      to="/products/$productId"
+                      params={{ productId: item.id }}
+                      aria-label={`Voir ${item.name}`}
+                      className="block aspect-[4/4.3] p-6"
+                    >
+                      <img
+                        src={item.image}
+                        alt=""
+                        loading="lazy"
+                        className="h-full w-full object-contain transition-transform hover:scale-105"
+                      />
+                    </Link>
+                    <Button
+                      size="icon"
+                      aria-label={`Ajouter ${item.name} au panier`}
+                      onClick={() => {
+                        setCart((lines) => addCartLine(lines, item.id));
+                        setBagOpen(true);
+                      }}
+                      className="absolute right-3 bottom-3 h-11 w-11 rounded-full"
+                    >
+                      <ShoppingBag />
+                    </Button>
+                  </div>
+                  <div className="p-3">
+                    <p className="text-xs text-muted-foreground">{item.category}</p>
+                    <h3 className="mt-2 text-lg">{item.name}</h3>
+                    <p className="mt-1 text-xs text-muted-foreground">{item.size}</p>
+                    <p className="mt-3 text-xl">{formatPrice(item.price)}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+            {[
+              { direction: -1, label: "Produits précédents", Icon: ChevronLeft, side: "left-1" },
+              { direction: 1, label: "Produits suivants", Icon: ChevronRight, side: "right-1" },
+            ].map(({ direction, label, Icon, side }) => (
+              <Button
+                key={label}
+                size="icon"
+                aria-label={label}
+                onClick={() => scroll(direction)}
+                className={cn("absolute top-1/3 rounded-full shadow-md lg:hidden", side)}
+              >
+                <Icon />
+              </Button>
+            ))}
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-[1320px] border-t border-border px-4 py-16 sm:px-6">
+          <Heading>Un peu de soin, un beau rituel</Heading>
+          <p className="mx-auto mt-5 max-w-xl text-center leading-7 text-muted-foreground">
+            Trois gestes simples pour le cuir chevelu et les longueurs.
+          </p>
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            {careSteps.map((step) => (
+              <article key={step.title} className="rounded-2xl bg-muted p-7">
+                <step.Art className="h-20 w-20" />
+                <h3 className="mt-8 font-editorial text-3xl">{step.title}</h3>
+                <p className="mt-3 leading-7">{step.text}</p>
               </article>
             ))}
           </div>
         </section>
-        <section className="mx-auto mt-10 max-w-7xl border-t border-border px-4 py-16 sm:px-8">
-          <h2 className="text-center font-display text-4xl text-primary sm:text-5xl">
-            Un peu de soin. Un beau rituel.
-          </h2>
-          <p className="mx-auto mt-4 max-w-lg text-center text-sm leading-6 text-muted-foreground">
-            Trouvez votre rythme avec des soins pour le cuir chevelu, les longueurs et le coiffage.
-          </p>
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {[
-              {
-                title: "Nettoyer",
-                Art: ShowerArt,
-                text: "Repartez à neuf avec le Shampoing Botanic.",
-              },
-              {
-                title: "Hydrater",
-                Art: DropletArt,
-                text: "Découvrez le Spray Hydratant et le Beurre Fouetté Capillaire.",
-              },
-              {
-                title: "Nourrir",
-                Art: HerbArt,
-                text: "Complétez avec le Macérat Huileux et le Miracle Oil.",
-              },
-            ].map((step) => (
-              <div key={step.title} className="rounded-2xl bg-secondary/60 p-8">
-                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-background">
-                  <step.Art className="h-10 w-10" />
-                </span>
-                <h3 className="mt-5 font-display text-3xl">{step.title}</h3>
-                <p className="mt-3 text-sm leading-6 text-muted-foreground">{step.text}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-8 rounded-2xl border border-border p-6 text-center">
-            <h3 className="font-display text-2xl text-primary">Votre avis compte</h3>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Les avis clients vérifiés apparaîtront ici dès qu’ils seront disponibles.
-            </p>
-          </div>
-        </section>
-        <section className="mx-auto max-w-3xl px-4 py-16 sm:px-8">
-          <h2 className="text-center font-display text-4xl text-primary sm:text-5xl">
-            Questions fréquentes
-          </h2>
-          <p className="mt-4 text-center text-sm text-muted-foreground">
-            L’essentiel à savoir sur le produit et cet aperçu.
+
+        <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
+          <Heading>Questions fréquentes</Heading>
+          <p className="mt-5 text-center text-muted-foreground">
+            L’essentiel à savoir sur le produit et la commande.
           </p>
           <Accordion type="single" collapsible className="mt-10 space-y-3">
             {faqs.map((faq, i) => (
               <AccordionItem
                 key={faq.question}
                 value={String(i)}
-                className="rounded-xl border-0 bg-secondary/50 px-5"
+                className="rounded-2xl border-0 bg-muted px-7"
               >
-                <AccordionTrigger className="text-left text-sm">{faq.question}</AccordionTrigger>
-                <AccordionContent className="leading-6 text-muted-foreground">
+                <AccordionTrigger className="py-6 text-left text-base hover:no-underline [&>svg]:hidden [&[data-state=open]>span]:rotate-45">
+                  {faq.question}
+                  <span aria-hidden="true" className="ml-4 transition-transform">
+                    <Plus className="h-5 w-5" />
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent className="pb-6 leading-7 text-muted-foreground">
                   {faq.answer}
                 </AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
         </section>
-        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-8">
-          <h2 className="text-center font-display text-4xl text-primary sm:text-5xl">
-            Vos essentiels
-          </h2>
-          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-5">
-            {products.map((item) => (
+
+        <section className="mx-auto max-w-[1440px] px-3 py-16">
+          <Heading>Suivez-nous</Heading>
+          <div className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-6">
+            {products.slice(0, 4).map((item) => (
               <Link
                 key={item.id}
                 to="/products/$productId"
                 params={{ productId: item.id }}
-                className="aspect-square rounded-2xl bg-blush/60 p-5"
                 aria-label={`Découvrir ${item.name}`}
+                className="aspect-square overflow-hidden rounded-[2rem] bg-muted p-6"
               >
                 <img
                   src={item.image}
-                  alt={item.name}
+                  alt=""
                   loading="lazy"
-                  width={250}
-                  height={250}
-                  className="h-full w-full object-contain"
+                  className="h-full w-full object-contain mix-blend-multiply"
                 />
               </Link>
             ))}
           </div>
-        </section>
-        <section className="mx-auto max-w-6xl px-4 pb-16">
-          <div className="rounded-3xl bg-secondary px-7 py-12 text-center">
-            <p className="text-xs font-bold tracking-[0.2em] text-primary uppercase">
-              Vos cheveux, votre rituel
-            </p>
-            <h2 className="mt-4 font-display text-4xl sm:text-5xl">
-              De beaux cheveux, ça commence avec vous.
-            </h2>
-            <Button asChild className="mt-7 rounded-full">
-              <Link to="/">
-                Découvrir la collection <ArrowRight />
-              </Link>
-            </Button>
+          <div className="mt-9 flex justify-center">
+            <a
+              href="https://www.instagram.com/soda_hair_99"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-5 rounded-lg bg-plum-deep px-6 py-4 text-sm font-semibold text-plum-foreground"
+            >
+              <Instagram /> @soda_hair_99 <ArrowUpRight className="h-5 w-5" />
+            </a>
           </div>
         </section>
       </main>
-      <footer className="bg-plum px-6 py-12 text-plum-foreground">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 sm:flex-row">
-          <div>
-            <BrandLogo />
-            <p className="mt-4 text-xs opacity-75">Des soins attentionnés au quotidien.</p>
+
+      <div className="relative z-10 mx-auto -mb-24 max-w-[1216px] px-4">
+        <section className="grid overflow-hidden rounded-3xl bg-orchid-soft bg-[radial-gradient(var(--orchid-dot)_3px,transparent_3px)] bg-size-[20px_20px] md:grid-cols-[1.4fr_1fr]">
+          <div className="self-center p-8 sm:p-14">
+            <h2 className="font-editorial text-4xl leading-tight sm:text-5xl">
+              De beaux cheveux, ça commence avec vous.
+            </h2>
+            <p className="mt-5 text-sm">Suivez nos rituels et nos nouveautés.</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              {socialLinks.map((social) => (
+                <Button key={social.label} asChild className="rounded-full">
+                  <a href={social.href} target="_blank" rel="noreferrer">
+                    <social.icon /> {social.label}
+                  </a>
+                </Button>
+              ))}
+            </div>
           </div>
-          <Link to="/" className="text-sm hover:underline">
-            Retour à la boutique
-          </Link>
+          <img
+            src={product.image}
+            alt=""
+            loading="lazy"
+            className="h-80 w-full object-contain p-6 drop-shadow-xl"
+          />
+        </section>
+      </div>
+
+      <footer className="bg-plum-deep px-4 pt-44 pb-10 text-plum-foreground">
+        <div className="mx-auto max-w-[1216px]">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
+            <div>
+              <span className="inline-block rounded-2xl bg-white px-4 py-3">
+                <BrandLogo />
+              </span>
+              <p className="mt-6 max-w-xs text-lg">Des soins attentionnés au quotidien.</p>
+            </div>
+            <div>
+              <h3 className="font-editorial text-2xl">Produits</h3>
+              <ul className="mt-5 space-y-3 text-sm">
+                {products.map((item) => (
+                  <li key={item.id}>
+                    <Link
+                      to="/products/$productId"
+                      params={{ productId: item.id }}
+                      className="hover:underline"
+                    >
+                      {item.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-editorial text-2xl">La maison</h3>
+              <ul className="mt-5 space-y-3 text-sm">
+                {[
+                  { label: "Notre histoire", hash: "about" },
+                  { label: "Journal", hash: "journal" },
+                  { label: "Questions fréquentes", hash: "faq" },
+                ].map((item) => (
+                  <li key={item.hash}>
+                    <Link to="/" hash={item.hash} className="hover:underline">
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-plum-foreground/50 pt-8 text-xs">
+            <p>© 2026 Hair By Soda. Tous droits réservés.</p>
+            <div className="flex gap-5">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={social.label}
+                >
+                  <social.icon className="h-5 w-5" />
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
-        <p className="mx-auto mt-10 max-w-7xl border-t border-plum-foreground/20 pt-6 text-xs opacity-70">
-          © 2026 Hair By Soda. Tous droits réservés.
-        </p>
       </footer>
       <Sheet open={bagOpen} onOpenChange={setBagOpen}>
-        <SheetContent className="flex flex-col">
+        <SheetContent className="theme-orchid flex flex-col">
           <SheetHeader>
             <SheetTitle className="font-display text-3xl">Votre panier ({count})</SheetTitle>
             <SheetDescription>Vos soins sélectionnés pour cette visite.</SheetDescription>
@@ -531,7 +695,7 @@ export function ProductPage({ product }: { product: Product }) {
         </SheetContent>
       </Sheet>
       <Dialog open={previewOpen} onOpenChange={setPreviewOpen}>
-        <DialogContent>
+        <DialogContent className="theme-orchid">
           <DialogHeader>
             <DialogTitle className="font-display text-3xl">Votre rituel est prêt</DialogTitle>
             <DialogDescription>
@@ -547,7 +711,7 @@ export function ProductPage({ product }: { product: Product }) {
         </DialogContent>
       </Dialog>
       <Dialog open={zoomOpen} onOpenChange={setZoomOpen}>
-        <DialogContent className="max-w-2xl">
+        <DialogContent className="theme-orchid max-w-2xl">
           <DialogHeader>
             <DialogTitle>{product.name}</DialogTitle>
             <DialogDescription>Détail de l’emballage</DialogDescription>
