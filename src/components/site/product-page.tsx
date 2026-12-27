@@ -8,9 +8,9 @@ import {
   Minus,
   Plus,
   ShoppingBag,
-  Sparkles,
   ZoomIn,
 } from "lucide-react";
+import { DropletArt, HerbArt, LotusIcon, ShowerArt } from "@/components/site/ritual-icons";
 import { BrandLogo } from "@/components/site/brand-logo";
 import { SenegalFlag } from "@/components/site/senegal-flag";
 import { useShop } from "@/components/site/shop-context";
@@ -263,7 +263,7 @@ export function ProductPage({ product }: { product: Product }) {
                   Le format choisi
                 </span>
                 <span className="flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-primary" />
+                  <LotusIcon className="h-4 w-4 text-primary" />
                   Pensé pour votre routine
                 </span>
               </div>
@@ -341,18 +341,26 @@ export function ProductPage({ product }: { product: Product }) {
           </p>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {[
-              { title: "Nettoyer", text: "Repartez à neuf avec le Shampoing Botanic." },
+              {
+                title: "Nettoyer",
+                Art: ShowerArt,
+                text: "Repartez à neuf avec le Shampoing Botanic.",
+              },
               {
                 title: "Hydrater",
+                Art: DropletArt,
                 text: "Découvrez le Spray Hydratant et le Beurre Fouetté Capillaire.",
               },
               {
                 title: "Nourrir",
+                Art: HerbArt,
                 text: "Complétez avec le Macérat Huileux et le Miracle Oil.",
               },
             ].map((step) => (
               <div key={step.title} className="rounded-2xl bg-secondary/60 p-8">
-                <Sparkles className="h-7 w-7 text-primary" />
+                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-background">
+                  <step.Art className="h-10 w-10" />
+                </span>
                 <h3 className="mt-5 font-display text-3xl">{step.title}</h3>
                 <p className="mt-3 text-sm leading-6 text-muted-foreground">{step.text}</p>
               </div>
