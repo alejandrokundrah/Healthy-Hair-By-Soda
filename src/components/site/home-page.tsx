@@ -50,12 +50,22 @@ import { cn } from "@/lib/utils";
 
 const heroImage = "/images/botanic-shampoo.png";
 const spotlightImage = "/images/hydrating-spray.png";
-const salonImage = "/images/salon.webp";
+// Photo: Adam Winger, https://unsplash.com/photos/hairstylist-blow-drying-client-hair-FkAZqQJTbXM
+const salonImage =
+  "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?fm=jpg&q=75&w=1200&auto=format&fit=crop";
 const editorialImage = "/images/whipped-hair-butter.png";
-const curlsImage = "/images/concern-curls.webp";
-const frizzImage = "/images/concern-frizz.webp";
-const damageImage = "/images/concern-damage.webp";
-const colorImage = "/images/concern-color.webp";
+// Photo: Ivan Aviles, https://unsplash.com/photos/a-woman-with-curly-hair-posing-for-a-picture-z9r0fPD-z0U
+const curlsImage =
+  "https://images.unsplash.com/photo-1739825353871-2b9c6716142a?fm=jpg&q=75&w=1200&auto=format&fit=crop";
+// Photo: Joel Muniz, https://unsplash.com/photos/a-woman-with-her-hair-blowing-in-the-wind-2rfjER8oSrw
+const frizzImage =
+  "https://images.unsplash.com/photo-1704311167385-e42095130238?fm=jpg&q=75&w=1200&auto=format&fit=crop";
+// Photo: Sasun Bughdaryan, https://unsplash.com/photos/woman-examining-split-ends-of-hair-with-magnifying-glass-SVj9PxypDtc
+const damageImage =
+  "https://images.unsplash.com/photo-1769029257460-7052dc5c1731?fm=jpg&q=75&w=1200&auto=format&fit=crop";
+// Photo: Elisaveta Bunduche, https://unsplash.com/photos/woman-shaking-head-with-vibrant-orange-hair-_HeMXvG5zW4
+const colorImage =
+  "https://images.unsplash.com/photo-1778500505353-6b0105cd6a8c?fm=jpg&q=75&w=1200&auto=format&fit=crop";
 
 const concerns = [
   {
@@ -460,7 +470,7 @@ export function HomePage() {
               alt="Hair By Soda Shampoing Botanic"
               width={414}
               height={1262}
-              className="absolute top-7 left-[8%] h-[32%] w-[36%] object-contain md:top-[9%] md:left-[8%] md:h-[82%] md:w-[32%]"
+              className="absolute top-7 left-[8%] h-[210px] w-[36%] object-contain md:top-[9%] md:left-[8%] md:h-[82%] md:w-[32%]"
               fetchPriority="high"
             />
             <img
@@ -468,9 +478,9 @@ export function HomePage() {
               alt="Hair By Soda Macérat Huileux"
               width={392}
               height={1271}
-              className="absolute top-16 left-[47%] h-[27%] w-[24%] object-contain md:top-[24%] md:left-[32%] md:h-[60%] md:w-[16%]"
+              className="absolute top-16 left-[47%] h-[174px] w-[24%] object-contain md:top-[24%] md:left-[32%] md:h-[60%] md:w-[16%]"
             />
-            <div className="relative z-10 flex min-h-[560px] items-end p-7 sm:min-h-[620px] sm:p-12 md:items-center md:justify-end lg:min-h-[650px] lg:p-20">
+            <div className="relative z-10 flex min-h-[560px] items-end p-7 max-md:pt-[270px] sm:min-h-[620px] sm:p-12 sm:max-md:pt-[270px] sm:max-md:pb-16 md:items-center md:justify-end lg:min-h-[650px] lg:p-20">
               <div className="max-w-xl text-foreground md:max-w-lg md:text-foreground">
                 <p className="mb-4 text-xs font-bold tracking-[0.28em] uppercase md:text-primary">
                   Salon-grade care, made personal
@@ -533,72 +543,6 @@ export function HomePage() {
               onAdd={addProduct}
               onQuickView={setQuickView}
             />
-          </div>
-        </section>
-
-        <section className="bg-secondary/45 py-16 sm:py-20">
-          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-            <SectionHeading
-              title={
-                <>
-                  Real salon
-                  <br />
-                  transformations
-                </>
-              }
-              subtitle="Healthy-looking hair, visible shine and routines that work beyond the salon chair."
-            />
-            <div className="no-scrollbar flex snap-x gap-5 overflow-x-auto pb-3">
-              {[
-                { image: salonImage, title: "Sleek & glossy", product: products[1] },
-                { image: colorImage, title: "Color revived", product: products[2] },
-                { image: frizzImage, title: "Frizz softened", product: products[4] },
-                { image: curlsImage, title: "Curls defined", product: products[4] },
-              ].map((story) =>
-                story.product ? (
-                  <article
-                    key={story.title}
-                    className="w-[75vw] max-w-[290px] shrink-0 snap-start overflow-hidden rounded-2xl bg-card shadow-sm sm:w-[290px]"
-                  >
-                    <div className="relative aspect-[3/3.7] overflow-hidden">
-                      <img
-                        src={story.image}
-                        alt={`${story.title} salon result`}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition duration-500 hover:scale-105"
-                      />
-                      <span className="absolute bottom-3 left-3 rounded-full bg-background/90 px-3 py-1.5 text-[0.65rem] font-bold tracking-[0.12em] text-primary uppercase">
-                        {story.title}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-3 p-4">
-                      <img
-                        src={story.product.image}
-                        alt=""
-                        loading="lazy"
-                        className="h-16 w-14 rounded-lg bg-secondary object-contain mix-blend-multiply"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-xs font-semibold">{story.product.name}</p>
-                        <p className="mt-1 text-xs text-muted-foreground">
-                          {formatPrice(story.product.price)}
-                        </p>
-                      </div>
-                      <Button
-                        type="button"
-                        size="icon"
-                        variant="outline"
-                        className="h-9 w-9 shrink-0 rounded-full"
-                        onClick={() => addProduct(story.product as Product)}
-                        aria-label={`Add ${story.product.name} to bag`}
-                      >
-                        <Plus />
-                      </Button>
-                    </div>
-                  </article>
-                ) : null,
-              )}
-            </div>
           </div>
         </section>
 
@@ -761,7 +705,7 @@ export function HomePage() {
               <article className="relative min-h-[280px] overflow-hidden rounded-3xl">
                 <img
                   src={salonImage}
-                  alt="Long glossy dark hair after a salon treatment"
+                  alt="Hairstylist blow-drying a client’s hair"
                   loading="lazy"
                   className="absolute inset-0 h-full w-full object-cover"
                 />
@@ -941,7 +885,13 @@ export function HomePage() {
                       src={story.image}
                       alt=""
                       loading="lazy"
-                      className="h-full w-full object-cover transition duration-500 hover:scale-105"
+                      className={cn(
+                        "h-full w-full",
+                        story.image === salonImage
+                          ? "object-cover"
+                          : "bg-secondary object-contain p-4",
+                        "transition duration-500 hover:scale-105",
+                      )}
                     />
                   </div>
                   <div className="pt-5">
@@ -1020,7 +970,11 @@ export function HomePage() {
                   className: "bg-butter",
                   alt: "Hair By Soda whipped hair butter",
                 },
-                { image: salonImage, className: "bg-mint", alt: "Glossy salon hair result" },
+                {
+                  image: products[0]?.image,
+                  className: "bg-mint",
+                  alt: "Hair By Soda Macérat Huileux",
+                },
               ].map((tile) => (
                 <div
                   key={tile.alt}
@@ -1030,7 +984,7 @@ export function HomePage() {
                     src={tile.image}
                     alt={tile.alt}
                     loading="lazy"
-                    className="h-full w-full object-cover mix-blend-multiply transition duration-500 hover:scale-105"
+                    className="h-full w-full object-contain p-4 mix-blend-multiply transition duration-500 hover:scale-105"
                   />
                 </div>
               ))}
