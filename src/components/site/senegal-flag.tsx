@@ -1,0 +1,18 @@
+export function SenegalFlag() {
+  return (
+    <svg
+      viewBox="0 0 30 20"
+      role="img"
+      aria-label="Sénégal"
+      className="h-4 w-6 shrink-0 rounded-[2px] shadow-sm"
+    >
+      <path fill="#00853f" d="M0 0h10v20H0z" />
+      <path fill="#fdef42" d="M10 0h10v20H10z" />
+      <path fill="#e31b23" d="M20 0h10v20H20z" />
+      <path
+        fill="#00853f"
+        d="m15 6 .9 2.76h2.9l-2.35 1.71.9 2.77L15 11.53l-2.35 1.71.9-2.77-2.35-1.71h2.9z"
+      />
+    </svg>
+  );
+}

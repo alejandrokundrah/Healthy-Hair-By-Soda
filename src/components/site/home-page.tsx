@@ -43,9 +43,16 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { BrandLogo } from "@/components/site/brand-logo";
+import { SenegalFlag } from "@/components/site/senegal-flag";
 import { useShop } from "@/components/site/shop-context";
 import { addCartLine, getCartCount, getCartSubtotal, setCartLineQuantity } from "@/lib/cart";
-import { formatPrice, productImageUrl, products, type Product } from "@/lib/products";
+import {
+  FREE_SHIPPING_FROM,
+  formatPrice,
+  productImageUrl,
+  products,
+  type Product,
+} from "@/lib/products";
 import { cn } from "@/lib/utils";
 
 const heroImage = "/images/botanic-shampoo.png";
@@ -69,27 +76,27 @@ const colorImage =
 
 const concerns = [
   {
-    name: "Curls",
-    title: "Curls & coils",
-    description: "Definition, moisture and soft hold.",
+    name: "Boucles",
+    title: "Cheveux bouclés et crépus",
+    description: "Définition, hydratation et tenue souple.",
     image: curlsImage,
   },
   {
-    name: "Frizz",
-    title: "Frizz & flyaways",
-    description: "Smoothness without the weight.",
+    name: "Frisottis",
+    title: "Frisottis et mèches rebelles",
+    description: "Des cheveux lisses, sans lourdeur.",
     image: frizzImage,
   },
   {
-    name: "Damage",
-    title: "Dry & damaged",
-    description: "Care for stronger-looking lengths.",
+    name: "Cheveux abîmés",
+    title: "Secs et abîmés",
+    description: "Des longueurs visiblement plus fortes.",
     image: damageImage,
   },
   {
-    name: "Color care",
-    title: "Color-treated",
-    description: "Luminous color, lasting shine.",
+    name: "Cheveux colorés",
+    title: "Cheveux colorés",
+    description: "Couleur lumineuse, brillance durable.",
     image: colorImage,
   },
 ];
@@ -97,73 +104,73 @@ const concerns = [
 const testimonials = [
   {
     quote:
-      "The Shampoing Botanic range has become my go-to for clients who want softness without losing movement. The finish is beautiful every time.",
+      "La gamme Shampoing Botanic est devenue mon réflexe pour les clientes qui veulent de la douceur sans perdre le mouvement. Le résultat est toujours magnifique.",
     name: "Maya Rodriguez",
-    role: "Colorist · Studio M",
+    role: "Coloriste · Studio M",
     initials: "MR",
   },
   {
     quote:
-      "Macérat Huileux leaves the scalp feeling fresh and the lengths surprisingly soft. It has earned a permanent place at my backwash.",
+      "Le Macérat Huileux laisse le cuir chevelu frais et les longueurs étonnamment douces. Il a sa place à mon bac.",
     name: "Aisha Bennett",
-    role: "Salon owner · The Curl Room",
+    role: "Gérante de salon · The Curl Room",
     initials: "AB",
   },
   {
     quote:
-      "The Spray Hydratant mist makes detangling effortless. My clients notice the difference before they even leave the chair.",
+      "La brume Spray Hydratant facilite le démêlage. Mes clientes voient la différence avant même de quitter le fauteuil.",
     name: "Elena Rossi",
-    role: "Stylist · Atelier Hair",
+    role: "Coiffeuse · Atelier Hair",
     initials: "ER",
   },
 ];
 
 const journalStories = [
   {
-    title: "Hard water and your hair: what is really happening?",
-    category: "Hair health",
-    readTime: "5 min read",
+    title: "Eau calcaire et cheveux : que se passe-t-il vraiment ?",
+    category: "Santé du cheveu",
+    readTime: "5 min de lecture",
     image: editorialImage,
   },
   {
-    title: "The stylist’s guide to a better wash day",
-    category: "Rituals",
-    readTime: "4 min read",
+    title: "Le guide de la coiffeuse pour un meilleur jour de lavage",
+    category: "Rituels",
+    readTime: "4 min de lecture",
     image: salonImage,
   },
   {
-    title: "How to build a routine that your hair will love",
-    category: "Expert advice",
-    readTime: "6 min read",
+    title: "Composer une routine que vos cheveux vont adorer",
+    category: "Conseil d’experte",
+    readTime: "6 min de lecture",
     image: spotlightImage,
   },
 ];
 
 const faqs = [
   {
-    question: "Which Hair By Soda range is right for my hair?",
+    question: "Quelle gamme Hair By Soda convient à mes cheveux ?",
     answer:
-      "Start with your main concern rather than your hair type. Choose Shampoing Botanic for cleansing, Spray Hydratant for a moisture ritual, Macérat Huileux for scalp care, or Beurre Fouetté Capillaire for curls and coils. You can combine ranges to suit your scalp and lengths separately.",
+      "Partez de votre besoin principal plutôt que de votre type de cheveux : Shampoing Botanic pour nettoyer, Spray Hydratant pour hydrater, Macérat Huileux pour le cuir chevelu, Beurre Fouetté Capillaire pour les boucles. Vous pouvez les combiner selon votre cuir chevelu et vos longueurs.",
   },
   {
-    question: "Can I use these products on color-treated hair?",
+    question: "Puis-je utiliser ces produits sur cheveux colorés ?",
     answer:
-      "Check the directions on each product and consult your stylist before adding a new product to a color-care routine.",
+      "Lisez le mode d’emploi de chaque produit et demandez conseil à votre coiffeuse avant d’ajouter un produit à une routine pour cheveux colorés.",
   },
   {
-    question: "How often should I wash my hair?",
+    question: "À quelle fréquence me laver les cheveux ?",
     answer:
-      "There is no single rule. Wash when your scalp feels oily or product builds up, and adjust the frequency to your texture and lifestyle. Focus shampoo on the scalp and conditioner through the mid-lengths and ends.",
+      "Il n’y a pas de règle unique. Lavez-les quand le cuir chevelu est gras ou chargé en produit, selon votre texture et votre mode de vie. Appliquez le shampoing sur le cuir chevelu et l’après-shampoing sur les longueurs et pointes.",
   },
   {
-    question: "Are the formulas suitable for curls and coils?",
+    question: "Les formules conviennent-elles aux cheveux bouclés et crépus ?",
     answer:
-      "Yes. Beurre Fouetté Capillaire is made for curls and coils, and Shampoing Botanic is a gentle moisture-focused cleanse. Use your preferred curl technique after washing for definition.",
+      "Oui. Le Beurre Fouetté Capillaire est conçu pour les cheveux bouclés et crépus, et le Shampoing Botanic nettoie en douceur. Après le lavage, utilisez votre technique préférée pour définir les boucles.",
   },
   {
-    question: "Do you offer products for salon professionals?",
+    question: "Proposez-vous des produits pour les salons ?",
     answer:
-      "Our professional collection is designed with backwash and styling routines in mind. Contact the salon team for current professional sizes, education and stocking information.",
+      "Notre collection professionnelle est pensée pour le bac et le coiffage. Contactez l’équipe salon pour les formats, les formations et l’approvisionnement.",
   },
 ];
 
@@ -209,7 +216,7 @@ function ProductCard({
           type="button"
           className="absolute top-3 right-3 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-background/90 text-foreground shadow-sm transition hover:bg-accent"
           onClick={() => onToggleWishlist(product.id)}
-          aria-label={`${wishlisted ? "Remove" : "Add"} ${product.name} ${wishlisted ? "from" : "to"} favorites`}
+          aria-label={`${wishlisted ? "Retirer" : "Ajouter"} ${product.name} ${wishlisted ? "des" : "aux"} favoris`}
           aria-pressed={wishlisted}
         >
           <Heart className={cn("h-4 w-4", wishlisted && "fill-primary text-primary")} />
@@ -218,7 +225,7 @@ function ProductCard({
           to="/products/$productId"
           params={{ productId: product.id }}
           className="h-full w-full cursor-pointer"
-          aria-label={`View ${product.name}`}
+          aria-label={`Voir ${product.name}`}
         >
           <img
             src={product.image}
@@ -232,7 +239,7 @@ function ProductCard({
           size="icon"
           className="absolute right-3 bottom-3 h-11 w-11 rounded-full shadow-md"
           onClick={() => onAdd(product)}
-          aria-label={`Add ${product.name} to bag`}
+          aria-label={`Ajouter ${product.name} au panier`}
         >
           <Plus className="h-5 w-5" />
         </Button>
@@ -244,7 +251,7 @@ function ProductCard({
           </p>
           <span className="flex items-center gap-1 text-xs text-muted-foreground">
             <Star className="h-3.5 w-3.5 fill-star text-star" />
-            {product.rating} <span>({product.reviews})</span>
+            {product.rating.toLocaleString("fr-FR")} <span>({product.reviews})</span>
           </span>
         </div>
         <Link
@@ -298,7 +305,7 @@ function ProductCarousel({
             size="icon"
             className="rounded-full"
             onClick={() => scroll(-1)}
-            aria-label="Scroll products left"
+            aria-label="Faire défiler vers la gauche"
           >
             <ChevronLeft />
           </Button>
@@ -308,7 +315,7 @@ function ProductCarousel({
             size="icon"
             className="rounded-full"
             onClick={() => scroll(1)}
-            aria-label="Scroll products right"
+            aria-label="Faire défiler vers la droite"
           >
             <ChevronRight />
           </Button>
@@ -342,7 +349,7 @@ export function HomePage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [quickView, setQuickView] = useState<Product | null>(null);
   const [wishlist, setWishlist] = useState<string[]>([]);
-  const [activeConcern, setActiveConcern] = useState("All hair");
+  const [activeConcern, setActiveConcern] = useState("Tous les cheveux");
 
   const cartLines = useMemo(
     () =>
@@ -362,7 +369,7 @@ export function HomePage() {
       .includes(query);
   });
   const favouriteProducts =
-    activeConcern === "All hair"
+    activeConcern === "Tous les cheveux"
       ? products.slice(0, 5)
       : products.filter((product) => product.concerns.includes(activeConcern));
 
@@ -391,8 +398,8 @@ export function HomePage() {
   return (
     <div id="top" className="min-h-screen overflow-x-clip bg-background">
       <div className="bg-plum px-4 py-2.5 text-center text-[0.68rem] font-semibold tracking-[0.12em] text-plum-foreground uppercase">
-        Complimentary shipping over $50 <span className="mx-2 opacity-50">•</span> 30-day happy hair
-        guarantee
+        Livraison offerte dès {formatPrice(FREE_SHIPPING_FROM)}{" "}
+        <span className="mx-2 opacity-50">•</span> Garantie beaux cheveux 30 jours
       </div>
 
       <header className="sticky top-0 z-40 border-b border-border/70 bg-background/95 backdrop-blur-md">
@@ -404,30 +411,35 @@ export function HomePage() {
               size="icon"
               className="lg:hidden"
               onClick={() => setMenuOpen(true)}
-              aria-label="Open menu"
+              aria-label="Ouvrir le menu"
             >
               <Menu />
             </Button>
             <nav
               className="hidden items-center gap-7 text-xs font-semibold lg:flex"
-              aria-label="Main navigation"
+              aria-label="Navigation principale"
             >
               <a className="transition hover:text-primary" href="#bestsellers">
-                Shop
+                Boutique
               </a>
               <a className="transition hover:text-primary" href="#concerns">
-                Hair concern
+                Besoins
               </a>
               <a className="transition hover:text-primary" href="#about">
-                Our story
+                Notre histoire
               </a>
               <a className="transition hover:text-primary" href="#journal">
                 Journal
               </a>
             </nav>
           </div>
-          <Link to="/" aria-label="Hair By Soda home" className="text-primary">
+          <Link
+            to="/"
+            aria-label="Accueil Hair By Soda"
+            className="flex items-center gap-2 text-primary"
+          >
             <BrandLogo />
+            <SenegalFlag />
           </Link>
           <div className="flex items-center justify-end gap-1 sm:gap-2">
             <Button
@@ -436,7 +448,7 @@ export function HomePage() {
               size="icon"
               className="rounded-full"
               onClick={() => setSearchOpen(true)}
-              aria-label="Search products"
+              aria-label="Rechercher un produit"
             >
               <Search />
             </Button>
@@ -446,7 +458,7 @@ export function HomePage() {
               size="icon"
               className="relative rounded-full"
               onClick={() => setCartOpen(true)}
-              aria-label={`Open shopping bag with ${cartCount} items`}
+              aria-label={`Ouvrir le panier (${cartCount} articles)`}
             >
               <ShoppingBag />
               {cartCount > 0 ? (
@@ -462,7 +474,7 @@ export function HomePage() {
       <main>
         <section
           className="mx-auto max-w-[1440px] px-3 pt-3 sm:px-6 sm:pt-6 lg:px-10"
-          aria-label="Featured collection"
+          aria-label="Collection à la une"
         >
           <div className="relative isolate min-h-[560px] overflow-hidden rounded-[1.75rem] bg-secondary sm:min-h-[620px] lg:min-h-[650px]">
             <img
@@ -483,18 +495,14 @@ export function HomePage() {
             <div className="relative z-10 flex min-h-[560px] items-end p-7 max-md:pt-[270px] sm:min-h-[620px] sm:p-12 sm:max-md:pt-[270px] sm:max-md:pb-16 md:items-center md:justify-end lg:min-h-[650px] lg:p-20">
               <div className="max-w-xl text-foreground md:max-w-lg md:text-foreground">
                 <p className="mb-4 text-xs font-bold tracking-[0.28em] uppercase md:text-primary">
-                  Salon-grade care, made personal
+                  Des soins de salon, pensés pour vous
                 </p>
                 <h1 className="font-display text-5xl leading-[0.88] font-medium tracking-[-0.035em] sm:text-6xl lg:text-7xl">
-                  Beauty makes
-                  <br />
-                  the world
-                  <br />
-                  <span className="italic">perfect.</span>
+                  La beauté rend <br /> le monde <br /> <span className="italic">parfait.</span>
                 </h1>
                 <p className="mt-6 max-w-md text-sm leading-6 opacity-90 sm:text-base">
-                  Thoughtful haircare rituals for a healthier scalp, softer lengths and your best
-                  hair days yet.
+                  Des soins attentionnés pour un cuir chevelu plus sain, des longueurs plus douces
+                  et vos plus beaux cheveux.
                 </p>
                 <Button
                   type="button"
@@ -502,24 +510,24 @@ export function HomePage() {
                   className="mt-7 rounded-full px-7"
                   onClick={() => scrollToSection("bestsellers")}
                 >
-                  Shop bestsellers <ArrowRight />
+                  Voir les best-sellers <ArrowRight />
                 </Button>
               </div>
             </div>
             <div className="absolute bottom-5 left-5 hidden rounded-full bg-background/85 px-4 py-2 text-[0.65rem] font-bold tracking-[0.16em] text-primary uppercase backdrop-blur sm:block">
-              Professional hair rituals
+              Rituels capillaires professionnels
             </div>
           </div>
         </section>
 
         <section
           className="mx-auto grid max-w-6xl grid-cols-1 gap-5 px-6 py-10 text-center sm:grid-cols-3 sm:py-12"
-          aria-label="Our promises"
+          aria-label="Nos engagements"
         >
           {[
-            "Salon-inspired formulas",
-            "Thoughtfully selected ingredients",
-            "Made for every hair ritual",
+            "Formules inspirées des salons",
+            "Ingrédients choisis avec soin",
+            "Pour chaque routine capillaire",
           ].map((item) => (
             <div
               key={item}
@@ -533,8 +541,8 @@ export function HomePage() {
         <section id="bestsellers" className="scroll-mt-28 py-16 sm:py-20">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
             <SectionHeading
-              title="Bestsellers"
-              subtitle="The tried-and-loved rituals our community comes back to, wash after wash."
+              title="Best-sellers"
+              subtitle="Les soins que notre communauté adopte, lavage après lavage."
             />
             <ProductCarousel
               items={products.slice(0, 5)}
@@ -548,7 +556,7 @@ export function HomePage() {
 
         <section
           className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 sm:py-20 lg:px-10"
-          aria-label="Featured product rituals"
+          aria-label="Nos rituels à la une"
         >
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             <article className="relative min-h-[360px] overflow-hidden rounded-3xl bg-peach p-7 md:row-span-2 lg:col-span-2">
@@ -557,13 +565,13 @@ export function HomePage() {
                   Macérat Huileux
                 </p>
                 <h3 className="mt-3 font-display text-4xl leading-none font-semibold">
-                  A fresh start for your scalp.
+                  Un nouveau départ pour le cuir chevelu.
                 </h3>
                 <p className="mt-4 text-sm leading-6 text-foreground/70">
-                  A botanical oil ritual for your scalp and lengths.
+                  Un rituel d’huiles botaniques pour le cuir chevelu et les longueurs.
                 </p>
                 <Button asChild className="mt-6 rounded-full" size="sm">
-                  <a href="#new-arrivals">Shop scalp care</a>
+                  <a href="#new-arrivals">Soins du cuir chevelu</a>
                 </Button>
               </div>
               <img
@@ -576,16 +584,16 @@ export function HomePage() {
             <article className="relative min-h-[270px] overflow-hidden rounded-3xl bg-butter p-6">
               <div className="relative z-10 max-w-[10rem]">
                 <p className="text-xs font-bold tracking-[0.18em] text-primary uppercase">
-                  Hydrate
+                  Hydrater
                 </p>
                 <h3 className="mt-2 font-display text-3xl leading-none font-semibold">
-                  Drink up, dry hair.
+                  Désaltérez vos cheveux secs.
                 </h3>
                 <a
                   href="#concerns"
                   className="mt-5 inline-flex items-center gap-1 text-xs font-bold text-primary"
                 >
-                  Discover hydration <ArrowUpRight className="h-3.5 w-3.5" />
+                  Découvrir l’hydratation <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>
               <img
@@ -597,15 +605,15 @@ export function HomePage() {
             </article>
             <article className="relative min-h-[270px] overflow-hidden rounded-3xl bg-mint p-6">
               <div className="relative z-10 max-w-[10rem]">
-                <p className="text-xs font-bold tracking-[0.18em] text-primary uppercase">Smooth</p>
+                <p className="text-xs font-bold tracking-[0.18em] text-primary uppercase">Lisser</p>
                 <h3 className="mt-2 font-display text-3xl leading-none font-semibold">
-                  Less frizz. More flow.
+                  Moins de frisottis. Plus de souplesse.
                 </h3>
                 <a
                   href="#favourites"
                   className="mt-5 inline-flex items-center gap-1 text-xs font-bold text-primary"
                 >
-                  Shop smoothing <ArrowUpRight className="h-3.5 w-3.5" />
+                  Voir les soins lissants <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>
               <img
@@ -617,15 +625,17 @@ export function HomePage() {
             </article>
             <article className="relative min-h-[250px] overflow-hidden rounded-3xl bg-blush p-7 md:col-span-2 lg:col-span-2">
               <div className="relative z-10 max-w-xs">
-                <p className="text-xs font-bold tracking-[0.18em] text-primary uppercase">Repair</p>
+                <p className="text-xs font-bold tracking-[0.18em] text-primary uppercase">
+                  Réparer
+                </p>
                 <h3 className="mt-2 font-display text-3xl leading-none font-semibold">
-                  Your lengths, lovingly restored.
+                  Vos longueurs réparées avec soin.
                 </h3>
                 <a
                   href="#favourites"
                   className="mt-5 inline-flex items-center gap-1 text-xs font-bold text-primary"
                 >
-                  Build your repair ritual <ArrowUpRight className="h-3.5 w-3.5" />
+                  Composer mon rituel réparateur <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>
               <img
@@ -641,8 +651,8 @@ export function HomePage() {
         <section id="new-arrivals" className="scroll-mt-28 py-16 sm:py-20">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
             <SectionHeading
-              title="New arrivals"
-              subtitle="Fresh additions for your shelf, your shower and your next great hair day."
+              title="Nouveautés"
+              subtitle="Des nouveautés pour votre salle de bain et vos prochaines belles journées capillaires."
             />
             <ProductCarousel
               items={products.slice(2)}
@@ -657,8 +667,8 @@ export function HomePage() {
         <section id="about" className="scroll-mt-28 bg-secondary/40 py-16 sm:py-20">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
             <SectionHeading
-              title="In the spotlight"
-              subtitle="Meet the people, products and little moments that make a hair ritual feel special."
+              title="Sous les projecteurs"
+              subtitle="Les personnes, les produits et les petits moments qui rendent un rituel unique."
             />
             <div className="grid gap-4 md:grid-cols-2">
               <article className="relative min-h-[540px] overflow-hidden rounded-3xl md:row-span-2">
@@ -671,14 +681,14 @@ export function HomePage() {
                 <div className="absolute inset-0 bg-linear-to-t from-foreground/75 via-transparent to-transparent" />
                 <div className="absolute right-0 bottom-0 left-0 p-7 text-primary-foreground sm:p-9">
                   <p className="text-xs font-bold tracking-[0.2em] uppercase">
-                    The confidence edit
+                    La sélection confiance
                   </p>
                   <h3 className="mt-3 max-w-md font-display text-4xl leading-none font-medium sm:text-5xl">
-                    Good hair days look good on everyone.
+                    De beaux cheveux vont à tout le monde.
                   </h3>
                   <Button asChild variant="secondary" className="mt-6 rounded-full">
                     <a href="#journal">
-                      Read our story <ArrowRight />
+                      Notre histoire <ArrowRight />
                     </a>
                   </Button>
                 </div>
@@ -686,13 +696,13 @@ export function HomePage() {
               <article className="relative min-h-[280px] overflow-hidden rounded-3xl bg-peach p-7">
                 <div className="relative z-10 max-w-[12rem]">
                   <p className="text-xs font-bold tracking-[0.18em] text-primary uppercase">
-                    Sublime repair
+                    Réparation sublime
                   </p>
                   <h3 className="mt-3 font-display text-3xl leading-none font-semibold">
-                    Softness you can feel.
+                    Une douceur qui se sent.
                   </h3>
                   <Button asChild size="sm" className="mt-5 rounded-full">
-                    <a href="#bestsellers">Shop now</a>
+                    <a href="#bestsellers">Acheter</a>
                   </Button>
                 </div>
                 <img
@@ -705,18 +715,20 @@ export function HomePage() {
               <article className="relative min-h-[280px] overflow-hidden rounded-3xl">
                 <img
                   src={salonImage}
-                  alt="Hairstylist blow-drying a client’s hair"
+                  alt="Coiffeuse séchant les cheveux d’une cliente"
                   loading="lazy"
                   className="absolute inset-0 h-full w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-linear-to-r from-foreground/70 to-transparent" />
                 <div className="relative z-10 flex h-full max-w-[14rem] flex-col justify-end p-7 text-primary-foreground">
-                  <p className="text-xs font-bold tracking-[0.18em] uppercase">Hydration ritual</p>
+                  <p className="text-xs font-bold tracking-[0.18em] uppercase">
+                    Rituel hydratation
+                  </p>
                   <h3 className="mt-3 font-display text-3xl leading-none font-medium">
-                    Moisture, from root to tip.
+                    Hydratés, de la racine à la pointe.
                   </h3>
                   <Button asChild size="sm" variant="secondary" className="mt-5 w-fit rounded-full">
-                    <a href="#concerns">Explore care</a>
+                    <a href="#concerns">Voir les soins</a>
                   </Button>
                 </div>
               </article>
@@ -727,8 +739,8 @@ export function HomePage() {
         <section id="concerns" className="scroll-mt-28 py-16 sm:py-20">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
             <SectionHeading
-              title="Shop by hair concern"
-              subtitle="Your hair is unique. Start with what it needs today and build a ritual around it."
+              title="Choisir selon vos besoins"
+              subtitle="Vos cheveux sont uniques. Partez de leurs besoins du moment pour composer votre rituel."
             />
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
               {concerns.map((concern) => (
@@ -737,7 +749,7 @@ export function HomePage() {
                   key={concern.name}
                   className="group cursor-pointer text-left"
                   onClick={() => chooseConcern(concern.name)}
-                  aria-label={`Shop products for ${concern.title}`}
+                  aria-label={`Voir les produits : ${concern.title}`}
                 >
                   <div className="aspect-[4/3.4] overflow-hidden rounded-2xl">
                     <img
@@ -767,9 +779,9 @@ export function HomePage() {
               <Button
                 type="button"
                 className="rounded-full"
-                onClick={() => chooseConcern("All hair")}
+                onClick={() => chooseConcern("Tous les cheveux")}
               >
-                Shop all haircare <ArrowRight />
+                Tous les soins capillaires <ArrowRight />
               </Button>
             </div>
           </div>
@@ -778,27 +790,27 @@ export function HomePage() {
         <section id="favourites" className="scroll-mt-28 bg-secondary/40 py-16 sm:py-20">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
             <SectionHeading
-              title="Customer favourites"
+              title="Les préférés de nos clientes"
               subtitle={
-                activeConcern === "All hair"
-                  ? "The most-loved formulas, chosen by our community for their everyday rituals."
-                  : `Recommended rituals for ${activeConcern.toLowerCase()}, selected from our professional collection.`
+                activeConcern === "Tous les cheveux"
+                  ? "Les formules les plus aimées, choisies par notre communauté au quotidien."
+                  : `Rituels recommandés (${activeConcern.toLowerCase()}), choisis dans notre collection professionnelle.`
               }
             />
-            {activeConcern !== "All hair" ? (
+            {activeConcern !== "Tous les cheveux" ? (
               <div className="mb-6 flex justify-center">
                 <Button
                   type="button"
                   variant="outline"
                   size="sm"
                   className="rounded-full"
-                  onClick={() => setActiveConcern("All hair")}
+                  onClick={() => setActiveConcern("Tous les cheveux")}
                 >
                   {activeConcern}{" "}
                   <span className="ml-1" aria-hidden="true">
                     ×
                   </span>
-                  <span className="sr-only">Clear hair concern filter</span>
+                  <span className="sr-only">Retirer le filtre</span>
                 </Button>
               </div>
             ) : null}
@@ -812,7 +824,7 @@ export function HomePage() {
               />
             ) : (
               <p className="py-10 text-center text-muted-foreground">
-                No products match this concern yet.
+                Aucun produit ne correspond encore à ce besoin.
               </p>
             )}
           </div>
@@ -823,12 +835,10 @@ export function HomePage() {
             <SectionHeading
               title={
                 <>
-                  What salon
-                  <br />
-                  professionals say
+                  L’avis des <br /> professionnels
                 </>
               }
-              subtitle="Real routines, honest feedback and beautiful results from behind the chair."
+              subtitle="Des routines réelles, des avis sincères et de beaux résultats en salon."
             />
             <div className="grid gap-5 md:grid-cols-3">
               {testimonials.map((testimonial) => (
@@ -849,7 +859,7 @@ export function HomePage() {
                       <span className="mt-1 block text-xs text-muted-foreground">
                         {testimonial.role}
                       </span>
-                      <span className="mt-1 flex gap-0.5 text-star" aria-label="5 out of 5 stars">
+                      <span className="mt-1 flex gap-0.5 text-star" aria-label="5 étoiles sur 5">
                         {[1, 2, 3, 4, 5].map((star) => (
                           <Star key={star} className="h-3 w-3 fill-current" />
                         ))}
@@ -867,12 +877,10 @@ export function HomePage() {
             <SectionHeading
               title={
                 <>
-                  Stay ahead of hard
-                  <br />
-                  water damage
+                  Protégez vos cheveux <br /> de l’eau calcaire
                 </>
               }
-              subtitle="Practical notes from our salon community for stronger, shinier, happier hair."
+              subtitle="Les conseils pratiques de nos salons pour des cheveux plus forts et plus brillants."
             />
             <div className="no-scrollbar flex snap-x gap-5 overflow-x-auto pb-3">
               {journalStories.map((story) => (
@@ -907,7 +915,7 @@ export function HomePage() {
                       className="mt-4 inline-flex cursor-pointer items-center gap-2 text-xs font-bold text-primary"
                       onClick={() => scrollToSection("faq")}
                     >
-                      Read the essentials <ArrowRight className="h-4 w-4" />
+                      Lire l’essentiel <ArrowRight className="h-4 w-4" />
                     </button>
                   </div>
                 </article>
@@ -921,12 +929,10 @@ export function HomePage() {
             <SectionHeading
               title={
                 <>
-                  Questions from salon
-                  <br />
-                  partners
+                  Les questions de nos <br /> salons partenaires
                 </>
               }
-              subtitle="A little expert guidance to help you choose and use your ritual with confidence."
+              subtitle="Quelques conseils pour choisir et utiliser votre rituel en toute confiance."
             />
             <Accordion type="single" collapsible className="w-full">
               {faqs.map((faq, index) => (
@@ -950,8 +956,8 @@ export function HomePage() {
         <section id="social" className="scroll-mt-28 pb-16 sm:pb-20">
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
             <SectionHeading
-              title="Follow our socials"
-              subtitle="Salon inspiration, new rituals and good hair days with Hair By Soda."
+              title="Suivez-nous"
+              subtitle="Inspirations de salon, nouveaux rituels et beaux cheveux avec Hair By Soda."
             />
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
               {[
@@ -963,12 +969,12 @@ export function HomePage() {
                 {
                   image: heroImage,
                   className: "bg-peach",
-                  alt: "Hair By Soda botanical shampoo",
+                  alt: "Shampoing botanique Hair By Soda",
                 },
                 {
                   image: editorialImage,
                   className: "bg-butter",
-                  alt: "Hair By Soda whipped hair butter",
+                  alt: "Beurre capillaire fouetté Hair By Soda",
                 },
                 {
                   image: products[0]?.image,
@@ -992,7 +998,7 @@ export function HomePage() {
             <div className="mt-8 text-center">
               <Button asChild variant="outline" className="rounded-full">
                 <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">
-                  <Instagram /> Follow on Instagram
+                  <Instagram /> Suivre sur Instagram
                 </a>
               </Button>
             </div>
@@ -1001,25 +1007,25 @@ export function HomePage() {
 
         <section
           className="relative z-10 mx-auto -mb-24 max-w-6xl px-4 sm:px-6"
-          aria-label="Build your hair ritual"
+          aria-label="Composez votre rituel"
         >
           <div className="overflow-hidden rounded-3xl bg-lilac shadow-xl">
             <div className="grid md:grid-cols-[1.2fr_0.8fr]">
               <div className="p-7 sm:p-10 lg:p-12">
                 <p className="text-xs font-bold tracking-[0.2em] text-primary uppercase">
-                  Your hair, your ritual
+                  Vos cheveux, votre rituel
                 </p>
                 <h2 className="mt-4 max-w-xl font-display text-4xl leading-[0.95] font-semibold text-foreground sm:text-5xl">
-                  Start your 30-day healthy hair journey.
+                  30 jours pour des cheveux en pleine santé.
                 </h2>
                 <p className="mt-4 max-w-lg text-sm leading-6 text-foreground/70">
-                  Small, consistent rituals can make every wash day feel a little more beautiful.
+                  De petits gestes réguliers embellissent chaque jour de lavage.
                 </p>
                 <div className="mt-7 flex flex-col gap-4 rounded-2xl bg-background p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <p className="text-sm font-bold">Not sure where to start?</p>
+                    <p className="text-sm font-bold">Vous ne savez pas par où commencer ?</p>
                     <p className="mt-1 text-xs text-muted-foreground">
-                      Shop by the concern that matters most to you.
+                      Choisissez selon le besoin qui compte le plus.
                     </p>
                   </div>
                   <Button
@@ -1027,7 +1033,7 @@ export function HomePage() {
                     className="shrink-0 rounded-full"
                     onClick={() => scrollToSection("concerns")}
                   >
-                    Find my ritual <ArrowRight />
+                    Trouver mon rituel <ArrowRight />
                   </Button>
                 </div>
               </div>
@@ -1048,12 +1054,16 @@ export function HomePage() {
         <div className="mx-auto max-w-[1440px] px-6 pb-8 lg:px-10">
           <div className="grid gap-12 pb-14 md:grid-cols-[1.4fr_0.7fr_0.7fr_0.7fr]">
             <div>
-              <a href="#top" className="inline-flex text-plum-foreground" aria-label="Back to top">
+              <a
+                href="#top"
+                className="inline-flex text-plum-foreground"
+                aria-label="Retour en haut"
+              >
                 <BrandLogo />
               </a>
               <p className="mt-6 max-w-xs text-sm leading-7 text-plum-foreground/70">
-                Professional haircare for healthy-looking hair, confident rituals and your very best
-                hair days.
+                Des soins professionnels pour des cheveux visiblement sains et vos plus belles
+                journées.
               </p>
               <div className="mt-6 flex gap-2">
                 {[
@@ -1075,71 +1085,71 @@ export function HomePage() {
               </div>
             </div>
             <div>
-              <h3 className="text-xs font-bold tracking-[0.18em] uppercase">Shop</h3>
+              <h3 className="text-xs font-bold tracking-[0.18em] uppercase">Boutique</h3>
               <ul className="mt-5 space-y-3 text-sm text-plum-foreground/70">
                 <li>
                   <a className="hover:text-plum-foreground" href="#bestsellers">
-                    Bestsellers
+                    Best-sellers
                   </a>
                 </li>
                 <li>
                   <a className="hover:text-plum-foreground" href="#new-arrivals">
-                    New arrivals
+                    Nouveautés
                   </a>
                 </li>
                 <li>
                   <a className="hover:text-plum-foreground" href="#concerns">
-                    Hair concerns
+                    Besoins capillaires
                   </a>
                 </li>
                 <li>
                   <a className="hover:text-plum-foreground" href="#favourites">
-                    Customer favourites
+                    Les préférés
                   </a>
                 </li>
               </ul>
             </div>
             <div>
-              <h3 className="text-xs font-bold tracking-[0.18em] uppercase">Discover</h3>
+              <h3 className="text-xs font-bold tracking-[0.18em] uppercase">Découvrir</h3>
               <ul className="mt-5 space-y-3 text-sm text-plum-foreground/70">
                 <li>
                   <a className="hover:text-plum-foreground" href="#about">
-                    Our story
+                    Notre histoire
                   </a>
                 </li>
                 <li>
                   <a className="hover:text-plum-foreground" href="#journal">
-                    Hair journal
+                    Journal capillaire
                   </a>
                 </li>
                 <li>
                   <a className="hover:text-plum-foreground" href="#social">
-                    Community
+                    Communauté
                   </a>
                 </li>
                 <li>
                   <a className="hover:text-plum-foreground" href="#faq">
-                    Salon partners
+                    Salons partenaires
                   </a>
                 </li>
               </ul>
             </div>
             <div>
-              <h3 className="text-xs font-bold tracking-[0.18em] uppercase">Help</h3>
+              <h3 className="text-xs font-bold tracking-[0.18em] uppercase">Aide</h3>
               <ul className="mt-5 space-y-3 text-sm text-plum-foreground/70">
                 <li>
                   <a className="hover:text-plum-foreground" href="#faq">
-                    FAQs
+                    Questions fréquentes
                   </a>
                 </li>
                 <li>
                   <a className="hover:text-plum-foreground" href="#faq">
-                    Shipping & returns
+                    Livraison et retours
                   </a>
                 </li>
                 <li>
                   <a className="hover:text-plum-foreground" href="#faq">
-                    Product guidance
+                    Conseils produits
                   </a>
                 </li>
                 <li>
@@ -1151,8 +1161,8 @@ export function HomePage() {
             </div>
           </div>
           <div className="flex flex-col gap-3 border-t border-plum-foreground/15 pt-6 text-xs text-plum-foreground/60 sm:flex-row sm:items-center sm:justify-between">
-            <p>© 2026 Hair By Soda. All rights reserved.</p>
-            <p>Thoughtful care. Beautiful hair.</p>
+            <p>© 2026 Hair By Soda. Tous droits réservés.</p>
+            <p>Des soins attentionnés. De beaux cheveux.</p>
           </div>
         </div>
       </footer>
@@ -1163,16 +1173,16 @@ export function HomePage() {
             <SheetTitle className="text-primary">
               <BrandLogo />
             </SheetTitle>
-            <SheetDescription>Professional care for every hair ritual.</SheetDescription>
+            <SheetDescription>Des soins professionnels pour chaque routine.</SheetDescription>
           </SheetHeader>
-          <nav className="flex flex-col p-6" aria-label="Mobile navigation">
+          <nav className="flex flex-col p-6" aria-label="Navigation mobile">
             {[
-              { label: "Shop bestsellers", href: "#bestsellers" },
-              { label: "New arrivals", href: "#new-arrivals" },
-              { label: "Shop by hair concern", href: "#concerns" },
-              { label: "Our story", href: "#about" },
-              { label: "Hair journal", href: "#journal" },
-              { label: "FAQs", href: "#faq" },
+              { label: "Voir les best-sellers", href: "#bestsellers" },
+              { label: "Nouveautés", href: "#new-arrivals" },
+              { label: "Choisir selon vos besoins", href: "#concerns" },
+              { label: "Notre histoire", href: "#about" },
+              { label: "Journal capillaire", href: "#journal" },
+              { label: "Questions fréquentes", href: "#faq" },
             ].map((item) => (
               <SheetClose asChild key={item.href}>
                 <a
@@ -1191,9 +1201,9 @@ export function HomePage() {
         <DialogContent className="max-w-2xl rounded-2xl p-6 sm:p-8">
           <DialogHeader>
             <DialogTitle className="font-display text-3xl text-primary">
-              Find your hair ritual
+              Trouvez votre rituel
             </DialogTitle>
-            <DialogDescription>Search by product, concern or benefit.</DialogDescription>
+            <DialogDescription>Recherchez par produit, besoin ou bienfait.</DialogDescription>
           </DialogHeader>
           <div className="relative mt-2">
             <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -1201,9 +1211,9 @@ export function HomePage() {
               autoFocus
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
-              placeholder="Try ‘hydration’, ‘curls’ or ‘Macérat Huileux’"
+              placeholder="Essayez « hydratation », « boucles » ou « Macérat Huileux »"
               className="h-12 rounded-full pl-10"
-              aria-label="Search the product catalog"
+              aria-label="Rechercher dans le catalogue"
             />
           </div>
           <div className="max-h-[50vh] overflow-y-auto">
@@ -1239,7 +1249,7 @@ export function HomePage() {
               </div>
             ) : (
               <p className="py-10 text-center text-sm text-muted-foreground">
-                No rituals found. Try a different hair concern.
+                Aucun résultat. Essayez un autre besoin.
               </p>
             )}
           </div>
@@ -1276,8 +1286,8 @@ export function HomePage() {
                 </DialogHeader>
                 <div className="mt-5 flex items-center gap-2 text-sm">
                   <Star className="h-4 w-4 fill-star text-star" />
-                  <span className="font-semibold">{quickView.rating}</span>
-                  <span className="text-muted-foreground">from {quickView.reviews} reviews</span>
+                  <span className="font-semibold">{quickView.rating.toLocaleString("fr-FR")}</span>
+                  <span className="text-muted-foreground">sur {quickView.reviews} avis</span>
                 </div>
                 <div className="mt-6 flex items-baseline gap-3">
                   <span className="text-2xl font-bold">{formatPrice(quickView.price)}</span>
@@ -1285,16 +1295,16 @@ export function HomePage() {
                 </div>
                 <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
                   <li className="flex gap-2">
-                    <Check className="h-4 w-4 shrink-0 text-primary" /> Professional-inspired daily
-                    care
+                    <Check className="h-4 w-4 shrink-0 text-primary" /> Soin quotidien inspiré des
+                    professionnels
                   </li>
                   <li className="flex gap-2">
-                    <Check className="h-4 w-4 shrink-0 text-primary" /> Suitable for your chosen
-                    hair ritual
+                    <Check className="h-4 w-4 shrink-0 text-primary" /> Adapté à votre routine
+                    capillaire
                   </li>
                   <li className="flex gap-2">
-                    <Check className="h-4 w-4 shrink-0 text-primary" /> Complimentary shipping over
-                    $50
+                    <Check className="h-4 w-4 shrink-0 text-primary" /> Livraison offerte dès{" "}
+                    {formatPrice(FREE_SHIPPING_FROM)}
                   </li>
                 </ul>
                 <Button
@@ -1307,11 +1317,11 @@ export function HomePage() {
                     addProduct(product);
                   }}
                 >
-                  Add to bag <ShoppingBag />
+                  Ajouter au panier <ShoppingBag />
                 </Button>
                 <Button asChild variant="outline" className="mt-3 w-full rounded-full">
                   <Link to="/products/$productId" params={{ productId: quickView.id }}>
-                    View full product details
+                    Voir la fiche produit
                   </Link>
                 </Button>
               </div>
@@ -1324,22 +1334,21 @@ export function HomePage() {
         <SheetContent side="right" className="flex w-full flex-col gap-0 p-0 sm:max-w-md">
           <SheetHeader className="border-b border-border p-6 text-left">
             <SheetTitle className="font-display text-3xl text-primary">
-              Your bag ({cartCount})
+              Votre panier ({cartCount})
             </SheetTitle>
-            <SheetDescription>Your selected hair rituals, all in one place.</SheetDescription>
+            <SheetDescription>Tous vos soins sélectionnés, au même endroit.</SheetDescription>
           </SheetHeader>
           {cartLines.length === 0 ? (
             <div className="flex flex-1 flex-col items-center justify-center p-8 text-center">
               <span className="flex h-16 w-16 items-center justify-center rounded-full bg-secondary text-primary">
                 <ShoppingBag className="h-7 w-7" />
               </span>
-              <h3 className="mt-5 font-display text-3xl font-semibold">Your bag is waiting</h3>
+              <h3 className="mt-5 font-display text-3xl font-semibold">Votre panier vous attend</h3>
               <p className="mt-2 max-w-xs text-sm leading-6 text-muted-foreground">
-                Explore our professional collection and find the ritual your hair has been asking
-                for.
+                Parcourez notre collection et trouvez le rituel que vos cheveux attendent.
               </p>
               <SheetClose asChild>
-                <Button className="mt-6 rounded-full">Explore bestsellers</Button>
+                <Button className="mt-6 rounded-full">Voir les best-sellers</Button>
               </SheetClose>
             </div>
           ) : (
@@ -1373,7 +1382,7 @@ export function HomePage() {
                                   setCartLineQuantity(lines, line.productId, line.quantity - 1),
                                 )
                               }
-                              aria-label={`Decrease ${line.product.name} quantity`}
+                              aria-label={`Diminuer la quantité de ${line.product.name}`}
                             >
                               <Minus />
                             </Button>
@@ -1390,7 +1399,7 @@ export function HomePage() {
                                   setCartLineQuantity(lines, line.productId, line.quantity + 1),
                                 )
                               }
-                              aria-label={`Increase ${line.product.name} quantity`}
+                              aria-label={`Augmenter la quantité de ${line.product.name}`}
                             >
                               <Plus />
                             </Button>
@@ -1406,13 +1415,13 @@ export function HomePage() {
               </div>
               <div className="border-t border-border bg-background p-6">
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-muted-foreground">Subtotal</span>
+                  <span className="text-muted-foreground">Sous-total</span>
                   <span className="text-lg font-bold">{formatPrice(subtotal)}</span>
                 </div>
                 <p className="mt-2 text-xs text-muted-foreground">
-                  {subtotal >= 50
-                    ? "Your order qualifies for complimentary shipping."
-                    : `Add ${formatPrice(50 - subtotal)} more for complimentary shipping.`}
+                  {subtotal >= FREE_SHIPPING_FROM
+                    ? "Votre commande bénéficie de la livraison offerte."
+                    : `Plus que ${formatPrice(FREE_SHIPPING_FROM - subtotal)} pour la livraison offerte.`}
                 </p>
                 <Button
                   type="button"
@@ -1423,10 +1432,10 @@ export function HomePage() {
                     setCheckoutOpen(true);
                   }}
                 >
-                  Checkout <ArrowRight />
+                  Commander <ArrowRight />
                 </Button>
                 <p className="mt-3 text-center text-[0.68rem] text-muted-foreground">
-                  Storefront preview — online payment is not connected.
+                  Aperçu de la boutique : le paiement en ligne n’est pas activé.
                 </p>
               </div>
             </>
@@ -1438,21 +1447,21 @@ export function HomePage() {
         <DialogContent className="max-w-md rounded-2xl">
           <DialogHeader>
             <DialogTitle className="font-display text-3xl text-primary">
-              Your ritual is ready
+              Votre rituel est prêt
             </DialogTitle>
             <DialogDescription className="pt-2 leading-6">
-              This storefront preview does not process payments yet. Your {cartCount}{" "}
-              {cartCount === 1 ? "item" : "items"} will stay in the bag for this visit.
+              Cette boutique en aperçu n’accepte pas encore les paiements. Vos articles ({cartCount}
+              ) restent dans le panier pendant cette visite.
             </DialogDescription>
           </DialogHeader>
           <div className="rounded-xl bg-secondary p-4 text-sm">
             <div className="flex justify-between">
-              <span>Bag subtotal</span>
+              <span>Sous-total du panier</span>
               <strong>{formatPrice(subtotal)}</strong>
             </div>
           </div>
           <Button type="button" className="rounded-full" onClick={() => setCheckoutOpen(false)}>
-            Continue shopping
+            Continuer mes achats
           </Button>
         </DialogContent>
       </Dialog>
