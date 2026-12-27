@@ -19,10 +19,10 @@ import {
   Youtube,
 } from "lucide-react";
 
-import heroImage from "@/assets/hero.webp.asset.json";
-import spotlightImage from "@/assets/spotlight.webp.asset.json";
+import heroImage from "@/assets/botanic-shampoo.png.asset.json";
+import spotlightImage from "@/assets/hydrating-spray.png.asset.json";
 import salonImage from "@/assets/salon.webp.asset.json";
-import editorialImage from "@/assets/editorial.webp.asset.json";
+import editorialImage from "@/assets/whipped-hair-butter.png.asset.json";
 import curlsImage from "@/assets/concern-curls.webp.asset.json";
 import frizzImage from "@/assets/concern-frizz.webp.asset.json";
 import damageImage from "@/assets/concern-damage.webp.asset.json";
@@ -91,21 +91,21 @@ const concerns = [
 const testimonials = [
   {
     quote:
-      "The Hydra Quench range has become my go-to for clients who want softness without losing movement. The finish is beautiful every time.",
+      "The Shampoing Botanic range has become my go-to for clients who want softness without losing movement. The finish is beautiful every time.",
     name: "Maya Rodriguez",
     role: "Colorist · Studio M",
     initials: "MR",
   },
   {
     quote:
-      "Ketomac leaves the scalp feeling fresh and the lengths surprisingly soft. It has earned a permanent place at my backwash.",
+      "Macérat Huileux leaves the scalp feeling fresh and the lengths surprisingly soft. It has earned a permanent place at my backwash.",
     name: "Aisha Bennett",
     role: "Salon owner · The Curl Room",
     initials: "AB",
   },
   {
     quote:
-      "The Repair & Restore conditioner makes detangling effortless. My clients notice the difference before they even leave the chair.",
+      "The Spray Hydratant mist makes detangling effortless. My clients notice the difference before they even leave the chair.",
     name: "Elena Rossi",
     role: "Stylist · Atelier Hair",
     initials: "ER",
@@ -135,14 +135,14 @@ const journalStories = [
 
 const faqs = [
   {
-    question: "Which Hair Trigger range is right for my hair?",
+    question: "Which Hair By Soda range is right for my hair?",
     answer:
-      "Start with your main concern rather than your hair type. Choose Hydra Quench for dryness, Repair & Restore for weakened lengths, Ketomac for scalp balance, or Curl Define for curls and coils. You can combine ranges to suit your scalp and lengths separately.",
+      "Start with your main concern rather than your hair type. Choose Shampoing Botanic for cleansing, Spray Hydratant for a moisture ritual, Macérat Huileux for scalp care, or Beurre Fouetté Capillaire for curls and coils. You can combine ranges to suit your scalp and lengths separately.",
   },
   {
     question: "Can I use these products on color-treated hair?",
     answer:
-      "Yes. Color Guard Cleanser is designed specifically for color-treated hair, while Hydra Quench and Repair & Restore are gentle options for adding moisture and care between salon visits.",
+      "Check the directions on each product and consult your stylist before adding a new product to a color-care routine.",
   },
   {
     question: "How often should I wash my hair?",
@@ -152,7 +152,7 @@ const faqs = [
   {
     question: "Are the formulas suitable for curls and coils?",
     answer:
-      "Yes. Curl Define Cream is made for curls and coils, and Hydra Quench Shampoo is a gentle moisture-focused cleanse. Use your preferred curl technique after washing for definition.",
+      "Yes. Beurre Fouetté Capillaire is made for curls and coils, and Shampoing Botanic is a gentle moisture-focused cleanse. Use your preferred curl technique after washing for definition.",
   },
   {
     question: "Do you offer products for salon professionals?",
@@ -215,7 +215,7 @@ function ProductCard({
           aria-label={`View ${product.name}`}
         >
           <img
-            src={productImageUrl}
+            src={product.image}
             alt=""
             loading="lazy"
             className="h-full w-full object-contain p-5 mix-blend-multiply transition duration-500 group-hover:scale-105"
@@ -420,7 +420,7 @@ export function HomePage() {
               </a>
             </nav>
           </div>
-          <Link to="/" aria-label="Hair Trigger Professional home" className="text-primary">
+          <Link to="/" aria-label="Hair By Soda home" className="text-primary">
             <BrandLogo />
           </Link>
           <div className="flex items-center justify-end gap-1 sm:gap-2">
@@ -458,16 +458,24 @@ export function HomePage() {
           className="mx-auto max-w-[1440px] px-3 pt-3 sm:px-6 sm:pt-6 lg:px-10"
           aria-label="Featured collection"
         >
-          <div className="relative isolate min-h-[560px] overflow-hidden rounded-[1.75rem] sm:min-h-[620px] lg:min-h-[650px]">
+          <div className="relative isolate min-h-[560px] overflow-hidden rounded-[1.75rem] bg-secondary sm:min-h-[620px] lg:min-h-[650px]">
             <img
               src={heroImage.url}
-              alt="Hair Trigger Professional lavender pump bottles arranged on limestone with botanical leaves"
-              className="absolute inset-0 h-full w-full object-cover object-[38%_center] lg:object-center"
+              alt="Hair By Soda Shampoing Botanic"
+              width={414}
+              height={1262}
+              className="absolute top-7 left-[8%] h-[32%] w-[36%] object-contain md:top-[9%] md:left-[8%] md:h-[82%] md:w-[32%]"
               fetchPriority="high"
             />
-            <div className="absolute inset-0 bg-linear-to-t from-foreground/85 via-foreground/45 to-foreground/20 md:bg-linear-to-r md:from-transparent md:via-transparent md:to-background/85" />
+            <img
+              src={products[0]?.image}
+              alt="Hair By Soda Macérat Huileux"
+              width={392}
+              height={1271}
+              className="absolute top-16 left-[47%] h-[27%] w-[24%] object-contain md:top-[24%] md:left-[32%] md:h-[60%] md:w-[16%]"
+            />
             <div className="relative z-10 flex min-h-[560px] items-end p-7 sm:min-h-[620px] sm:p-12 md:items-center md:justify-end lg:min-h-[650px] lg:p-20">
-              <div className="max-w-xl text-primary-foreground md:max-w-lg md:text-foreground">
+              <div className="max-w-xl text-foreground md:max-w-lg md:text-foreground">
                 <p className="mb-4 text-xs font-bold tracking-[0.28em] uppercase md:text-primary">
                   Salon-grade care, made personal
                 </p>
@@ -547,9 +555,9 @@ export function HomePage() {
             <div className="no-scrollbar flex snap-x gap-5 overflow-x-auto pb-3">
               {[
                 { image: salonImage.url, title: "Sleek & glossy", product: products[1] },
-                { image: colorImage.url, title: "Color revived", product: products[5] },
+                { image: colorImage.url, title: "Color revived", product: products[2] },
                 { image: frizzImage.url, title: "Frizz softened", product: products[4] },
-                { image: curlsImage.url, title: "Curls defined", product: products[6] },
+                { image: curlsImage.url, title: "Curls defined", product: products[4] },
               ].map((story) =>
                 story.product ? (
                   <article
@@ -569,7 +577,7 @@ export function HomePage() {
                     </div>
                     <div className="flex items-center gap-3 p-4">
                       <img
-                        src={productImageUrl}
+                        src={story.product.image}
                         alt=""
                         loading="lazy"
                         className="h-16 w-14 rounded-lg bg-secondary object-contain mix-blend-multiply"
@@ -605,27 +613,31 @@ export function HomePage() {
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             <article className="relative min-h-[360px] overflow-hidden rounded-3xl bg-peach p-7 md:row-span-2 lg:col-span-2">
               <div className="relative z-10 max-w-[13rem]">
-                <p className="text-xs font-bold tracking-[0.2em] text-primary uppercase">Ketomac</p>
+                <p className="text-xs font-bold tracking-[0.2em] text-primary uppercase">
+                  Macérat Huileux
+                </p>
                 <h3 className="mt-3 font-display text-4xl leading-none font-semibold">
                   A fresh start for your scalp.
                 </h3>
                 <p className="mt-4 text-sm leading-6 text-foreground/70">
-                  A balancing ritual that cleanses gently and leaves hair feeling light.
+                  A botanical oil ritual for your scalp and lengths.
                 </p>
                 <Button asChild className="mt-6 rounded-full" size="sm">
                   <a href="#new-arrivals">Shop scalp care</a>
                 </Button>
               </div>
               <img
-                src={productImageUrl}
-                alt="Ketomac Scalp Care Shampoo"
+                src={products[0]?.image}
+                alt="Macérat Huileux"
                 loading="lazy"
                 className="absolute -right-10 -bottom-24 w-[85%] max-w-md rotate-[-18deg] mix-blend-multiply"
               />
             </article>
             <article className="relative min-h-[270px] overflow-hidden rounded-3xl bg-butter p-6">
               <div className="relative z-10 max-w-[10rem]">
-                <p className="text-xs font-bold tracking-[0.18em] text-primary uppercase">Hydra</p>
+                <p className="text-xs font-bold tracking-[0.18em] text-primary uppercase">
+                  Hydrate
+                </p>
                 <h3 className="mt-2 font-display text-3xl leading-none font-semibold">
                   Drink up, dry hair.
                 </h3>
@@ -637,8 +649,8 @@ export function HomePage() {
                 </a>
               </div>
               <img
-                src={productImageUrl}
-                alt="Hydra Quench Shampoo"
+                src={products[1]?.image}
+                alt="Shampoing Botanic"
                 loading="lazy"
                 className="absolute -right-12 -bottom-20 w-64 rotate-12 mix-blend-multiply"
               />
@@ -657,8 +669,8 @@ export function HomePage() {
                 </a>
               </div>
               <img
-                src={productImageUrl}
-                alt="Smoothing Leave-In Milk"
+                src={products[2]?.image}
+                alt="Spray Hydratant"
                 loading="lazy"
                 className="absolute -right-12 -bottom-20 w-64 rotate-12 mix-blend-multiply"
               />
@@ -677,8 +689,8 @@ export function HomePage() {
                 </a>
               </div>
               <img
-                src={productImageUrl}
-                alt="Repair and Restore Conditioner"
+                src={products[4]?.image}
+                alt="Beurre Fouetté Capillaire"
                 loading="lazy"
                 className="absolute -right-4 -bottom-32 w-80 rotate-[70deg] mix-blend-multiply"
               />
@@ -693,7 +705,7 @@ export function HomePage() {
               subtitle="Fresh additions for your shelf, your shower and your next great hair day."
             />
             <ProductCarousel
-              items={products.slice(3, 8)}
+              items={products.slice(2)}
               wishlist={wishlist}
               onToggleWishlist={toggleWishlist}
               onAdd={addProduct}
@@ -712,9 +724,9 @@ export function HomePage() {
               <article className="relative min-h-[540px] overflow-hidden rounded-3xl md:row-span-2">
                 <img
                   src={spotlightImage.url}
-                  alt="Smiling woman with a silver bob holding a Hair Trigger bottle"
+                  alt="Hair By Soda Spray Hydratant"
                   loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover"
+                  className="absolute inset-0 h-full w-full bg-blush object-contain p-10"
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-foreground/75 via-transparent to-transparent" />
                 <div className="absolute right-0 bottom-0 left-0 p-7 text-primary-foreground sm:p-9">
@@ -744,8 +756,8 @@ export function HomePage() {
                   </Button>
                 </div>
                 <img
-                  src={productImageUrl}
-                  alt="Hair Trigger repair bottle"
+                  src={products[3]?.image}
+                  alt="Hair By Soda Miracle Oil"
                   loading="lazy"
                   className="absolute -right-16 -bottom-24 w-80 rotate-[-24deg] mix-blend-multiply"
                 />
@@ -759,7 +771,7 @@ export function HomePage() {
                 />
                 <div className="absolute inset-0 bg-linear-to-r from-foreground/70 to-transparent" />
                 <div className="relative z-10 flex h-full max-w-[14rem] flex-col justify-end p-7 text-primary-foreground">
-                  <p className="text-xs font-bold tracking-[0.18em] uppercase">Hydra therapy</p>
+                  <p className="text-xs font-bold tracking-[0.18em] uppercase">Hydration ritual</p>
                   <h3 className="mt-3 font-display text-3xl leading-none font-medium">
                     Moisture, from root to tip.
                   </h3>
@@ -993,24 +1005,24 @@ export function HomePage() {
           <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
             <SectionHeading
               title="Follow our socials"
-              subtitle="Salon inspiration, new rituals and good hair days at @hairtriggerprofessional."
+              subtitle="Salon inspiration, new rituals and good hair days with Hair By Soda."
             />
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
               {[
                 {
                   image: productImageUrl,
                   className: "bg-secondary",
-                  alt: "Lavender Hair Trigger bottle",
+                  alt: "Hair By Soda Shampoing Botanic",
                 },
                 {
                   image: heroImage.url,
                   className: "bg-peach",
-                  alt: "Hair Trigger collection on limestone",
+                  alt: "Hair By Soda botanical shampoo",
                 },
                 {
                   image: editorialImage.url,
                   className: "bg-butter",
-                  alt: "Woman holding Hair Trigger bottles",
+                  alt: "Hair By Soda whipped hair butter",
                 },
                 { image: salonImage.url, className: "bg-mint", alt: "Glossy salon hair result" },
               ].map((tile) => (
@@ -1072,9 +1084,9 @@ export function HomePage() {
               <div className="relative min-h-[260px] md:min-h-full">
                 <img
                   src={editorialImage.url}
-                  alt="Woman with long glossy hair holding Hair Trigger products"
+                  alt="Hair By Soda Beurre Fouetté Capillaire"
                   loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover object-center"
+                  className="absolute inset-0 h-full w-full bg-blush object-contain p-8"
                 />
               </div>
             </div>
@@ -1189,7 +1201,7 @@ export function HomePage() {
             </div>
           </div>
           <div className="flex flex-col gap-3 border-t border-plum-foreground/15 pt-6 text-xs text-plum-foreground/60 sm:flex-row sm:items-center sm:justify-between">
-            <p>© 2026 Hair Trigger Professional. All rights reserved.</p>
+            <p>© 2026 Hair By Soda. All rights reserved.</p>
             <p>Thoughtful care. Beautiful hair.</p>
           </div>
         </div>
@@ -1239,7 +1251,7 @@ export function HomePage() {
               autoFocus
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
-              placeholder="Try ‘hydration’, ‘curls’ or ‘Ketomac’"
+              placeholder="Try ‘hydration’, ‘curls’ or ‘Macérat Huileux’"
               className="h-12 rounded-full pl-10"
               aria-label="Search the product catalog"
             />
@@ -1259,7 +1271,7 @@ export function HomePage() {
                     }}
                   >
                     <img
-                      src={productImageUrl}
+                      src={product.image}
                       alt=""
                       className="h-20 w-16 rounded-lg bg-secondary object-contain mix-blend-multiply"
                     />
@@ -1295,7 +1307,7 @@ export function HomePage() {
             <div className="grid max-h-[88vh] overflow-y-auto md:grid-cols-2">
               <div className="bg-secondary/60 p-6">
                 <img
-                  src={productImageUrl}
+                  src={quickView.image}
                   alt={quickView.name}
                   className="h-full max-h-[420px] w-full object-contain mix-blend-multiply"
                 />
@@ -1382,7 +1394,7 @@ export function HomePage() {
                   {cartLines.map((line) => (
                     <div key={line.productId} className="flex gap-4">
                       <img
-                        src={productImageUrl}
+                        src={line.product.image}
                         alt=""
                         className="h-28 w-24 rounded-xl bg-secondary object-contain mix-blend-multiply"
                       />

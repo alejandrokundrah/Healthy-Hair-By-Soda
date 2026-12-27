@@ -78,13 +78,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Hair Trigger Professional" },
+      { title: "Hair By Soda" },
       {
         name: "description",
         content: "Salon-inspired haircare rituals for your very best hair days.",
       },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Hair Trigger Professional" },
+      { property: "og:title", content: "Hair By Soda" },
       {
         property: "og:description",
         content: "Salon-inspired haircare rituals for your very best hair days.",
@@ -97,7 +97,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

@@ -4,13 +4,13 @@ import { HomePage } from "@/components/site/home-page";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Hair Trigger Professional | Salon-inspired haircare" },
+      { title: "Hair By Soda | Salon-inspired haircare" },
       {
         name: "description",
         content:
-          "Discover Hair Trigger Professional: thoughtful, salon-inspired haircare rituals for every concern, from scalp balance to hydration and repair.",
+          "Discover Hair By Soda: thoughtful, salon-inspired haircare rituals for every concern, from scalp balance to hydration and repair.",
       },
-      { property: "og:title", content: "Hair Trigger Professional" },
+      { property: "og:title", content: "Hair By Soda" },
       {
         property: "og:description",
         content: "Salon-inspired haircare rituals for your very best hair days.",

@@ -1,7 +1,12 @@
-import productImage from "@/assets/product.webp.asset.json";
+import botanicalOil from "@/assets/botanical-oil.png.asset.json";
+import botanicShampoo from "@/assets/botanic-shampoo.png.asset.json";
+import hydratingSpray from "@/assets/hydrating-spray.png.asset.json";
+import miracleOil from "@/assets/miracle-oil.png.asset.json";
+import hairButter from "@/assets/whipped-hair-butter.png.asset.json";
 
 export type Product = {
   id: string;
+  image: string;
   name: string;
   category: string;
   description: string;
@@ -14,101 +19,72 @@ export type Product = {
   concerns: string[];
 };
 
-export const productImageUrl = productImage.url;
+export const productImageUrl = botanicShampoo.url;
 
 export const products: Product[] = [
   {
-    id: "ketomac-scalp-shampoo",
-    name: "Ketomac Scalp Care Shampoo",
+    id: "macerat-huileux",
+    name: "Macérat Huileux",
     category: "Scalp care",
-    description: "A gentle, balancing cleanse for a fresh, comfortable scalp.",
-    size: "300 ml",
+    description: "A botanical oil ritual for your scalp and lengths.",
+    size: "60 ml",
     price: 28,
     rating: 4.9,
     reviews: 186,
     badge: "Bestseller",
-    concerns: ["Scalp care", "All hair"],
+    concerns: ["Scalp care", "Damage", "All hair"],
+    image: botanicalOil.url,
   },
   {
-    id: "hydra-quench-shampoo",
-    name: "Hydra Quench Shampoo",
-    category: "Hydration",
-    description: "Weightless moisture that leaves hair soft, glossy and supple.",
-    size: "300 ml",
+    id: "shampoing-botanic",
+    name: "Shampoing Botanic",
+    category: "Cleansing",
+    description: "A fresh cleansing ritual to wash away everyday buildup.",
+    size: "500 ml",
     price: 26,
     rating: 4.8,
     reviews: 142,
     badge: "Bestseller",
-    concerns: ["Dryness", "Frizz", "All hair"],
+    concerns: ["Scalp care", "Color care", "All hair"],
+    image: botanicShampoo.url,
   },
   {
-    id: "repair-restore-conditioner",
-    name: "Repair & Restore Conditioner",
-    category: "Repair",
-    description: "Rich conditioning care for stronger, smoother-looking lengths.",
-    size: "300 ml",
+    id: "spray-hydratant",
+    name: "Spray Hydratant",
+    category: "Hydration",
+    description: "A lightweight moisture mist for your daily styling ritual.",
+    size: "250 ml",
     price: 29,
     rating: 4.9,
     reviews: 204,
-    concerns: ["Damage", "Dryness", "All hair"],
+    concerns: ["Dryness", "Frizz", "Curls", "All hair"],
+    image: hydratingSpray.url,
   },
   {
-    id: "volume-lift-treatment",
-    name: "Volume Lift Treatment",
-    category: "Volume",
-    description: "A light-touch treatment for fuller-looking, airy hair.",
-    size: "200 ml",
+    id: "miracle-oil",
+    name: "Miracle Oil",
+    category: "Oil care",
+    description: "A nourishing oil to complete your haircare ritual.",
+    size: "100 ml",
     price: 32,
     rating: 4.7,
     reviews: 98,
     badge: "New",
-    concerns: ["Volume", "All hair"],
+    concerns: ["Damage", "Dryness", "All hair"],
+    image: miracleOil.url,
   },
   {
-    id: "smoothing-leave-in-milk",
-    name: "Smoothing Leave-In Milk",
-    category: "Frizz control",
-    description: "Silky daily protection for manageable, touchably soft hair.",
-    size: "200 ml",
+    id: "beurre-fouette-capillaire",
+    name: "Beurre Fouetté Capillaire",
+    category: "Curl care",
+    description: "Whipped hair butter for a rich moisture ritual through curls and coils.",
+    size: "150 ml",
     price: 24,
     rating: 4.8,
     reviews: 167,
     badge: "New",
-    concerns: ["Frizz", "Dryness", "All hair"],
-  },
-  {
-    id: "color-guard-cleanser",
-    name: "Color Guard Cleanser",
-    category: "Color care",
-    description: "A low-foam cleanse that keeps color-treated hair luminous.",
-    size: "300 ml",
-    price: 27,
-    rating: 4.8,
-    reviews: 121,
-    badge: "New",
-    concerns: ["Color care", "Dryness", "All hair"],
-  },
-  {
-    id: "curl-define-cream",
-    name: "Curl Define Cream",
-    category: "Curl care",
-    description: "Soft definition and lasting moisture for curls and coils.",
-    size: "250 ml",
-    price: 25,
-    rating: 4.9,
-    reviews: 156,
     concerns: ["Curls", "Frizz", "Dryness", "All hair"],
-  },
-  {
-    id: "shine-finish-hair-oil",
-    name: "Shine Finish Hair Oil",
-    category: "Finishing",
-    description: "A featherlight gloss for polished ends without heaviness.",
-    size: "100 ml",
-    price: 30,
-    rating: 4.7,
-    reviews: 89,
-    concerns: ["Damage", "Color care", "All hair"],
+    image: hairButter.url,
   },
 ];
 
