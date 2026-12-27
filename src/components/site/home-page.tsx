@@ -50,12 +50,12 @@ import { cn } from "@/lib/utils";
 
 const heroImage = "/images/botanic-shampoo.png";
 const spotlightImage = "/images/hydrating-spray.png";
-const salonImage = "/images/salon.webp";
+const salonImage = "/images/botanical-oil.png";
 const editorialImage = "/images/whipped-hair-butter.png";
-const curlsImage = "/images/concern-curls.webp";
-const frizzImage = "/images/concern-frizz.webp";
-const damageImage = "/images/concern-damage.webp";
-const colorImage = "/images/concern-color.webp";
+const curlsImage = "/images/whipped-hair-butter.png";
+const frizzImage = "/images/hydrating-spray.png";
+const damageImage = "/images/miracle-oil.png";
+const colorImage = "/images/botanic-shampoo.png";
 
 const concerns = [
   {
@@ -460,7 +460,7 @@ export function HomePage() {
               alt="Hair By Soda Shampoing Botanic"
               width={414}
               height={1262}
-              className="absolute top-7 left-[8%] h-[32%] w-[36%] object-contain md:top-[9%] md:left-[8%] md:h-[82%] md:w-[32%]"
+              className="absolute top-7 left-[8%] h-[210px] w-[36%] object-contain md:top-[9%] md:left-[8%] md:h-[82%] md:w-[32%]"
               fetchPriority="high"
             />
             <img
@@ -468,9 +468,9 @@ export function HomePage() {
               alt="Hair By Soda Macérat Huileux"
               width={392}
               height={1271}
-              className="absolute top-16 left-[47%] h-[27%] w-[24%] object-contain md:top-[24%] md:left-[32%] md:h-[60%] md:w-[16%]"
+              className="absolute top-16 left-[47%] h-[174px] w-[24%] object-contain md:top-[24%] md:left-[32%] md:h-[60%] md:w-[16%]"
             />
-            <div className="relative z-10 flex min-h-[560px] items-end p-7 sm:min-h-[620px] sm:p-12 md:items-center md:justify-end lg:min-h-[650px] lg:p-20">
+            <div className="relative z-10 flex min-h-[560px] items-end p-7 max-md:pt-[270px] sm:min-h-[620px] sm:p-12 sm:max-md:pt-[270px] sm:max-md:pb-16 md:items-center md:justify-end lg:min-h-[650px] lg:p-20">
               <div className="max-w-xl text-foreground md:max-w-lg md:text-foreground">
                 <p className="mb-4 text-xs font-bold tracking-[0.28em] uppercase md:text-primary">
                   Salon-grade care, made personal
@@ -533,72 +533,6 @@ export function HomePage() {
               onAdd={addProduct}
               onQuickView={setQuickView}
             />
-          </div>
-        </section>
-
-        <section className="bg-secondary/45 py-16 sm:py-20">
-          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-            <SectionHeading
-              title={
-                <>
-                  Real salon
-                  <br />
-                  transformations
-                </>
-              }
-              subtitle="Healthy-looking hair, visible shine and routines that work beyond the salon chair."
-            />
-            <div className="no-scrollbar flex snap-x gap-5 overflow-x-auto pb-3">
-              {[
-                { image: salonImage, title: "Sleek & glossy", product: products[1] },
-                { image: colorImage, title: "Color revived", product: products[2] },
-                { image: frizzImage, title: "Frizz softened", product: products[4] },
-                { image: curlsImage, title: "Curls defined", product: products[4] },
-              ].map((story) =>
-                story.product ? (
-                  <article
-                    key={story.title}
-                    className="w-[75vw] max-w-[290px] shrink-0 snap-start overflow-hidden rounded-2xl bg-card shadow-sm sm:w-[290px]"
-                  >
-                    <div className="relative aspect-[3/3.7] overflow-hidden">
-                      <img
-                        src={story.image}
-                        alt={`${story.title} salon result`}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition duration-500 hover:scale-105"
-                      />
-                      <span className="absolute bottom-3 left-3 rounded-full bg-background/90 px-3 py-1.5 text-[0.65rem] font-bold tracking-[0.12em] text-primary uppercase">
-                        {story.title}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-3 p-4">
-                      <img
-                        src={story.product.image}
-                        alt=""
-                        loading="lazy"
-                        className="h-16 w-14 rounded-lg bg-secondary object-contain mix-blend-multiply"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-xs font-semibold">{story.product.name}</p>
-                        <p className="mt-1 text-xs text-muted-foreground">
-                          {formatPrice(story.product.price)}
-                        </p>
-                      </div>
-                      <Button
-                        type="button"
-                        size="icon"
-                        variant="outline"
-                        className="h-9 w-9 shrink-0 rounded-full"
-                        onClick={() => addProduct(story.product as Product)}
-                        aria-label={`Add ${story.product.name} to bag`}
-                      >
-                        <Plus />
-                      </Button>
-                    </div>
-                  </article>
-                ) : null,
-              )}
-            </div>
           </div>
         </section>
 
@@ -761,9 +695,9 @@ export function HomePage() {
               <article className="relative min-h-[280px] overflow-hidden rounded-3xl">
                 <img
                   src={salonImage}
-                  alt="Long glossy dark hair after a salon treatment"
+                  alt="Hair By Soda Macérat Huileux"
                   loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover"
+                  className="absolute inset-0 h-full w-full bg-blush object-contain object-right p-6"
                 />
                 <div className="absolute inset-0 bg-linear-to-r from-foreground/70 to-transparent" />
                 <div className="relative z-10 flex h-full max-w-[14rem] flex-col justify-end p-7 text-primary-foreground">
@@ -800,7 +734,7 @@ export function HomePage() {
                       src={concern.image}
                       alt={concern.title}
                       loading="lazy"
-                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      className="h-full w-full bg-secondary object-contain p-4 transition duration-500 group-hover:scale-105"
                     />
                   </div>
                   <div className="flex items-start justify-between gap-3 pt-4">
@@ -941,7 +875,7 @@ export function HomePage() {
                       src={story.image}
                       alt=""
                       loading="lazy"
-                      className="h-full w-full object-cover transition duration-500 hover:scale-105"
+                      className="h-full w-full bg-secondary object-contain p-4 transition duration-500 hover:scale-105"
                     />
                   </div>
                   <div className="pt-5">
@@ -1020,7 +954,7 @@ export function HomePage() {
                   className: "bg-butter",
                   alt: "Hair By Soda whipped hair butter",
                 },
-                { image: salonImage, className: "bg-mint", alt: "Glossy salon hair result" },
+                { image: salonImage, className: "bg-mint", alt: "Hair By Soda Macérat Huileux" },
               ].map((tile) => (
                 <div
                   key={tile.alt}
@@ -1030,7 +964,7 @@ export function HomePage() {
                     src={tile.image}
                     alt={tile.alt}
                     loading="lazy"
-                    className="h-full w-full object-cover mix-blend-multiply transition duration-500 hover:scale-105"
+                    className="h-full w-full object-contain p-4 mix-blend-multiply transition duration-500 hover:scale-105"
                   />
                 </div>
               ))}
