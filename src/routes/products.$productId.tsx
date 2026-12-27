@@ -8,8 +8,8 @@ export const Route = createFileRoute("/products/$productId")({
   },
   head: ({ params }) => {
     const product = products.find((item) => item.id === params.productId);
-    const title = product ? `${product.name} | Hair By Soda` : "Product not found | Hair By Soda";
-    const description = product?.description ?? "Discover the Hair By Soda collection.";
+    const title = product ? `${product.name} | Hair By Soda` : "Produit introuvable | Hair By Soda";
+    const description = product?.description ?? "Découvrez la collection Hair By Soda.";
     return {
       meta: [
         { title },
@@ -24,9 +24,9 @@ export const Route = createFileRoute("/products/$productId")({
   component: ProductRoute,
   notFoundComponent: () => (
     <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-background text-foreground">
-      <h1 className="font-display text-5xl">Product not found</h1>
+      <h1 className="font-display text-5xl">Produit introuvable</h1>
       <Link to="/" className="text-primary underline">
-        Back to the shop
+        Retour à la boutique
       </Link>
     </main>
   ),

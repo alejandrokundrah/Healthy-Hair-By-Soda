@@ -10,7 +10,7 @@ export function BrandLogo({ className }: { className?: string }) {
         alt="Hair By Soda"
         width={1723}
         height={529}
-        className="h-auto w-40 object-contain sm:w-48"
+        className="h-auto w-32 object-contain sm:w-48"
       />
     </span>
   );

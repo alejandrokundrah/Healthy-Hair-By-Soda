@@ -4,16 +4,16 @@ import { HomePage } from "@/components/site/home-page";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Hair By Soda | Salon-inspired haircare" },
+      { title: "Hair By Soda | Soins capillaires inspirés des salons" },
       {
         name: "description",
         content:
-          "Discover Hair By Soda: thoughtful, salon-inspired haircare rituals for every concern, from scalp balance to hydration and repair.",
+          "Découvrez Hair By Soda : des soins inspirés des salons pour chaque besoin, du cuir chevelu à l’hydratation et la réparation.",
       },
       { property: "og:title", content: "Hair By Soda" },
       {
         property: "og:description",
-        content: "Salon-inspired haircare rituals for your very best hair days.",
+        content: "Des soins capillaires inspirés des salons pour vos plus beaux cheveux.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
