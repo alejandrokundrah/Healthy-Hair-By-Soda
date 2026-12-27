@@ -51,13 +51,8 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { BrandLogo } from "@/components/site/brand-logo";
-import {
-  addCartLine,
-  getCartCount,
-  getCartSubtotal,
-  setCartLineQuantity,
-  type CartLine,
-} from "@/lib/cart";
+import { useShop } from "@/components/site/shop-context";
+import { addCartLine, getCartCount, getCartSubtotal, setCartLineQuantity } from "@/lib/cart";
 import { formatPrice, productImageUrl, products, type Product } from "@/lib/products";
 import { cn } from "@/lib/utils";
 
@@ -208,10 +203,10 @@ function ProductCard({
         >
           <Heart className={cn("h-4 w-4", wishlisted && "fill-primary text-primary")} />
         </button>
-        <button
-          type="button"
+        <Link
+          to="/products/$productId"
+          params={{ productId: product.id }}
           className="h-full w-full cursor-pointer"
-          onClick={() => onQuickView(product)}
           aria-label={`View ${product.name}`}
         >
           <img
@@ -220,7 +215,7 @@ function ProductCard({
             loading="lazy"
             className="h-full w-full object-contain p-5 mix-blend-multiply transition duration-500 group-hover:scale-105"
           />
-        </button>
+        </Link>
         <Button
           type="button"
           size="icon"
@@ -241,13 +236,13 @@ function ProductCard({
             {product.rating} <span>({product.reviews})</span>
           </span>
         </div>
-        <button
-          type="button"
+        <Link
+          to="/products/$productId"
+          params={{ productId: product.id }}
           className="mt-2 cursor-pointer text-left font-display text-[1.45rem] leading-tight font-semibold text-foreground hover:text-primary"
-          onClick={() => onQuickView(product)}
         >
           {product.name}
-        </button>
+        </Link>
         <p className="mt-2 min-h-10 text-xs leading-5 text-muted-foreground">
           {product.description}
         </p>
@@ -328,7 +323,7 @@ function ProductCarousel({
 }
 
 export function HomePage() {
-  const [cart, setCart] = useState<CartLine[]>([]);
+  const { cart, setCart } = useShop();
   const [cartOpen, setCartOpen] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -1358,6 +1353,11 @@ export function HomePage() {
                   }}
                 >
                   Add to bag <ShoppingBag />
+                </Button>
+                <Button asChild variant="outline" className="mt-3 w-full rounded-full">
+                  <Link to="/products/$productId" params={{ productId: quickView.id }}>
+                    View full product details
+                  </Link>
                 </Button>
               </div>
             </div>

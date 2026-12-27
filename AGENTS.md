@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep the visit-only shopping bag in ShopProvider at the root so navigation between home and product pages retains selections without browser storage.
+- Product detail URLs use a single /products/$productId route backed by the shared catalog so names, sizes and sample prices stay consistent.
