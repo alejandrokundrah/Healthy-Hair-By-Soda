@@ -19,14 +19,6 @@ import {
   Youtube,
 } from "lucide-react";
 
-import heroImage from "@/assets/botanic-shampoo.png.asset.json";
-import spotlightImage from "@/assets/hydrating-spray.png.asset.json";
-import salonImage from "@/assets/salon.webp.asset.json";
-import editorialImage from "@/assets/whipped-hair-butter.png.asset.json";
-import curlsImage from "@/assets/concern-curls.webp.asset.json";
-import frizzImage from "@/assets/concern-frizz.webp.asset.json";
-import damageImage from "@/assets/concern-damage.webp.asset.json";
-import colorImage from "@/assets/concern-color.webp.asset.json";
 import {
   Accordion,
   AccordionContent,
@@ -56,30 +48,39 @@ import { addCartLine, getCartCount, getCartSubtotal, setCartLineQuantity } from 
 import { formatPrice, productImageUrl, products, type Product } from "@/lib/products";
 import { cn } from "@/lib/utils";
 
+const heroImage = "/images/botanic-shampoo.png";
+const spotlightImage = "/images/hydrating-spray.png";
+const salonImage = "/images/salon.webp";
+const editorialImage = "/images/whipped-hair-butter.png";
+const curlsImage = "/images/concern-curls.webp";
+const frizzImage = "/images/concern-frizz.webp";
+const damageImage = "/images/concern-damage.webp";
+const colorImage = "/images/concern-color.webp";
+
 const concerns = [
   {
     name: "Curls",
     title: "Curls & coils",
     description: "Definition, moisture and soft hold.",
-    image: curlsImage.url,
+    image: curlsImage,
   },
   {
     name: "Frizz",
     title: "Frizz & flyaways",
     description: "Smoothness without the weight.",
-    image: frizzImage.url,
+    image: frizzImage,
   },
   {
     name: "Damage",
     title: "Dry & damaged",
     description: "Care for stronger-looking lengths.",
-    image: damageImage.url,
+    image: damageImage,
   },
   {
     name: "Color care",
     title: "Color-treated",
     description: "Luminous color, lasting shine.",
-    image: colorImage.url,
+    image: colorImage,
   },
 ];
 
@@ -112,19 +113,19 @@ const journalStories = [
     title: "Hard water and your hair: what is really happening?",
     category: "Hair health",
     readTime: "5 min read",
-    image: editorialImage.url,
+    image: editorialImage,
   },
   {
     title: "The stylist’s guide to a better wash day",
     category: "Rituals",
     readTime: "4 min read",
-    image: salonImage.url,
+    image: salonImage,
   },
   {
     title: "How to build a routine that your hair will love",
     category: "Expert advice",
     readTime: "6 min read",
-    image: spotlightImage.url,
+    image: spotlightImage,
   },
 ];
 
@@ -455,7 +456,7 @@ export function HomePage() {
         >
           <div className="relative isolate min-h-[560px] overflow-hidden rounded-[1.75rem] bg-secondary sm:min-h-[620px] lg:min-h-[650px]">
             <img
-              src={heroImage.url}
+              src={heroImage}
               alt="Hair By Soda Shampoing Botanic"
               width={414}
               height={1262}
@@ -549,10 +550,10 @@ export function HomePage() {
             />
             <div className="no-scrollbar flex snap-x gap-5 overflow-x-auto pb-3">
               {[
-                { image: salonImage.url, title: "Sleek & glossy", product: products[1] },
-                { image: colorImage.url, title: "Color revived", product: products[2] },
-                { image: frizzImage.url, title: "Frizz softened", product: products[4] },
-                { image: curlsImage.url, title: "Curls defined", product: products[4] },
+                { image: salonImage, title: "Sleek & glossy", product: products[1] },
+                { image: colorImage, title: "Color revived", product: products[2] },
+                { image: frizzImage, title: "Frizz softened", product: products[4] },
+                { image: curlsImage, title: "Curls defined", product: products[4] },
               ].map((story) =>
                 story.product ? (
                   <article
@@ -718,7 +719,7 @@ export function HomePage() {
             <div className="grid gap-4 md:grid-cols-2">
               <article className="relative min-h-[540px] overflow-hidden rounded-3xl md:row-span-2">
                 <img
-                  src={spotlightImage.url}
+                  src={spotlightImage}
                   alt="Hair By Soda Spray Hydratant"
                   loading="lazy"
                   className="absolute inset-0 h-full w-full bg-blush object-contain p-10"
@@ -759,7 +760,7 @@ export function HomePage() {
               </article>
               <article className="relative min-h-[280px] overflow-hidden rounded-3xl">
                 <img
-                  src={salonImage.url}
+                  src={salonImage}
                   alt="Long glossy dark hair after a salon treatment"
                   loading="lazy"
                   className="absolute inset-0 h-full w-full object-cover"
@@ -1010,16 +1011,16 @@ export function HomePage() {
                   alt: "Hair By Soda Shampoing Botanic",
                 },
                 {
-                  image: heroImage.url,
+                  image: heroImage,
                   className: "bg-peach",
                   alt: "Hair By Soda botanical shampoo",
                 },
                 {
-                  image: editorialImage.url,
+                  image: editorialImage,
                   className: "bg-butter",
                   alt: "Hair By Soda whipped hair butter",
                 },
-                { image: salonImage.url, className: "bg-mint", alt: "Glossy salon hair result" },
+                { image: salonImage, className: "bg-mint", alt: "Glossy salon hair result" },
               ].map((tile) => (
                 <div
                   key={tile.alt}
@@ -1078,7 +1079,7 @@ export function HomePage() {
               </div>
               <div className="relative min-h-[260px] md:min-h-full">
                 <img
-                  src={editorialImage.url}
+                  src={editorialImage}
                   alt="Hair By Soda Beurre Fouetté Capillaire"
                   loading="lazy"
                   className="absolute inset-0 h-full w-full bg-blush object-contain p-8"

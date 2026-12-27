@@ -1,11 +1,12 @@
 import { cn } from "@/lib/utils";
-import sodaLogo from "@/assets/soda-logo.png.asset.json";
+
+const sodaLogo = "/images/soda-logo.png";
 
 export function BrandLogo({ className }: { className?: string }) {
   return (
     <span className={cn("inline-flex items-center", className)}>
       <img
-        src={sodaLogo.url}
+        src={sodaLogo}
         alt="Hair By Soda"
         width={1723}
         height={529}
