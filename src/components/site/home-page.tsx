@@ -399,7 +399,7 @@ export function HomePage() {
     <div id="top" className="min-h-screen overflow-x-clip bg-background">
       <div className="bg-plum px-4 py-2.5 text-center text-[0.68rem] font-semibold tracking-[0.12em] text-plum-foreground uppercase">
         Livraison offerte dès {formatPrice(FREE_SHIPPING_FROM)}{" "}
-        <span className="mx-2 opacity-50">•</span> Satisfaite ou remboursée 30 jours
+        <span className="mx-2 opacity-50">•</span> Garantie beaux cheveux 30 jours
       </div>
 
       <header className="sticky top-0 z-40 border-b border-border/70 bg-background/95 backdrop-blur-md">
