@@ -1,8 +1,8 @@
-import botanicalOil from "@/assets/botanical-oil.png.asset.json";
-import botanicShampoo from "@/assets/botanic-shampoo.png.asset.json";
-import hydratingSpray from "@/assets/hydrating-spray.png.asset.json";
-import miracleOil from "@/assets/miracle-oil.png.asset.json";
-import hairButter from "@/assets/whipped-hair-butter.png.asset.json";
+const botanicalOil = "/images/botanical-oil.png";
+const botanicShampoo = "/images/botanic-shampoo.png";
+const hydratingSpray = "/images/hydrating-spray.png";
+const miracleOil = "/images/miracle-oil.png";
+const hairButter = "/images/whipped-hair-butter.png";
 
 export type Product = {
   id: string;
@@ -19,7 +19,7 @@ export type Product = {
   concerns: string[];
 };
 
-export const productImageUrl = botanicShampoo.url;
+export const productImageUrl = botanicShampoo;
 
 export const products: Product[] = [
   {
@@ -33,7 +33,7 @@ export const products: Product[] = [
     reviews: 186,
     badge: "Bestseller",
     concerns: ["Scalp care", "Damage", "All hair"],
-    image: botanicalOil.url,
+    image: botanicalOil,
   },
   {
     id: "shampoing-botanic",
@@ -46,7 +46,7 @@ export const products: Product[] = [
     reviews: 142,
     badge: "Bestseller",
     concerns: ["Scalp care", "Color care", "All hair"],
-    image: botanicShampoo.url,
+    image: botanicShampoo,
   },
   {
     id: "spray-hydratant",
@@ -58,7 +58,7 @@ export const products: Product[] = [
     rating: 4.9,
     reviews: 204,
     concerns: ["Dryness", "Frizz", "Curls", "All hair"],
-    image: hydratingSpray.url,
+    image: hydratingSpray,
   },
   {
     id: "miracle-oil",
@@ -71,7 +71,7 @@ export const products: Product[] = [
     reviews: 98,
     badge: "New",
     concerns: ["Damage", "Dryness", "All hair"],
-    image: miracleOil.url,
+    image: miracleOil,
   },
   {
     id: "beurre-fouette-capillaire",
@@ -84,7 +84,7 @@ export const products: Product[] = [
     reviews: 167,
     badge: "New",
     concerns: ["Curls", "Frizz", "Dryness", "All hair"],
-    image: hairButter.url,
+    image: hairButter,
   },
 ];
 
