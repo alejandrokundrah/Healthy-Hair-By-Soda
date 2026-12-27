@@ -6,17 +6,16 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
-  Facebook,
   Heart,
   Instagram,
   Menu,
   Minus,
+  Music2,
   Plus,
   Quote,
   Search,
   ShoppingBag,
   Star,
-  Youtube,
 } from "lucide-react";
 
 import {
@@ -995,10 +994,15 @@ export function HomePage() {
                 </div>
               ))}
             </div>
-            <div className="mt-8 text-center">
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Button asChild variant="outline" className="rounded-full">
-                <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">
+                <a href="https://www.instagram.com/soda_hair_99" target="_blank" rel="noreferrer">
                   <Instagram /> Suivre sur Instagram
+                </a>
+              </Button>
+              <Button asChild variant="outline" className="rounded-full">
+                <a href="https://www.tiktok.com/@soda_hair" target="_blank" rel="noreferrer">
+                  <Music2 /> Suivre sur TikTok
                 </a>
               </Button>
             </div>
@@ -1067,9 +1071,12 @@ export function HomePage() {
               </p>
               <div className="mt-6 flex gap-2">
                 {[
-                  { label: "Instagram", href: "https://www.instagram.com/", icon: Instagram },
-                  { label: "Facebook", href: "https://www.facebook.com/", icon: Facebook },
-                  { label: "YouTube", href: "https://www.youtube.com/", icon: Youtube },
+                  {
+                    label: "Instagram",
+                    href: "https://www.instagram.com/soda_hair_99",
+                    icon: Instagram,
+                  },
+                  { label: "TikTok", href: "https://www.tiktok.com/@soda_hair", icon: Music2 },
                 ].map((social) => (
                   <a
                     key={social.label}
