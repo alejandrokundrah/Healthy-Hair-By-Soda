@@ -142,7 +142,7 @@ export function ProductPage({ product }: { product: Product }) {
     },
   ];
   return (
-    <div className="theme-orchid min-h-screen overflow-x-clip bg-white text-foreground">
+    <div className="min-h-screen overflow-x-clip bg-background text-foreground">
       {bannerOpen && (
         <div className="relative rounded-b-xl bg-plum px-10 py-3 text-center text-xs font-medium text-plum-foreground">
           Des soins de salon, pensés pour vous
@@ -192,10 +192,10 @@ export function ProductPage({ product }: { product: Product }) {
               onChange={(event) => setQuery(event.target.value)}
               aria-label="Rechercher un produit"
               placeholder="Rechercher…"
-              className="h-10 w-40 rounded-full bg-muted pr-3 pl-9 text-xs outline-none focus:ring-2 focus:ring-ring"
+              className="h-10 w-40 rounded-full bg-secondary/55 pr-3 pl-9 text-xs outline-none focus:ring-2 focus:ring-ring"
             />
             {query.trim() && (
-              <div className="absolute top-12 right-0 z-30 w-64 rounded-2xl border border-border bg-white p-2 shadow-lg">
+              <div className="absolute top-12 right-0 z-30 w-64 rounded-2xl border border-border bg-background p-2 shadow-lg">
                 {results.length === 0 && (
                   <p className="p-3 text-xs text-muted-foreground">Aucun résultat.</p>
                 )}
@@ -205,7 +205,7 @@ export function ProductPage({ product }: { product: Product }) {
                     to="/products/$productId"
                     params={{ productId: item.id }}
                     onClick={() => setQuery("")}
-                    className="block rounded-xl p-3 text-sm hover:bg-muted"
+                    className="block rounded-xl p-3 text-sm hover:bg-secondary"
                   >
                     {item.name}
                   </Link>
@@ -217,7 +217,7 @@ export function ProductPage({ product }: { product: Product }) {
             type="button"
             onClick={() => setBagOpen(true)}
             aria-label={`Ouvrir le panier (${count} articles)`}
-            className="relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-muted"
+            className="relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-secondary/55"
           >
             <ShoppingBag className="h-4 w-4" />
             {count > 0 && (
@@ -383,9 +383,9 @@ export function ProductPage({ product }: { product: Product }) {
               {recommendations.map((item) => (
                 <article
                   key={item.id}
-                  className="w-[75vw] max-w-[300px] shrink-0 snap-start rounded-2xl bg-muted p-1 lg:w-[calc((100%-3rem)/4)] lg:max-w-none"
+                  className="w-[75vw] max-w-[300px] shrink-0 snap-start rounded-2xl bg-secondary/55 p-1 lg:w-[calc((100%-3rem)/4)] lg:max-w-none"
                 >
-                  <div className="relative rounded-xl bg-white">
+                  <div className="relative rounded-xl bg-background">
                     {item.badge && (
                       <span className="absolute top-3 left-3 z-10 rounded-full bg-accent px-3 py-1 text-[0.65rem]">
                         {item.badge}
@@ -460,7 +460,7 @@ export function ProductPage({ product }: { product: Product }) {
           </p>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {careSteps.map((step) => (
-              <article key={step.title} className="rounded-2xl bg-muted p-7">
+              <article key={step.title} className="rounded-2xl bg-secondary/55 p-7">
                 <step.Art className="h-20 w-20" />
                 <h3 className="mt-8 font-editorial text-3xl">{step.title}</h3>
                 <p className="mt-3 leading-7">{step.text}</p>
@@ -479,7 +479,7 @@ export function ProductPage({ product }: { product: Product }) {
               <AccordionItem
                 key={faq.question}
                 value={String(i)}
-                className="rounded-2xl border-0 bg-muted px-7"
+                className="rounded-2xl border-0 bg-secondary/55 px-7"
               >
                 <AccordionTrigger className="py-6 text-left text-base hover:no-underline [&>svg]:hidden [&[data-state=open]>span]:rotate-45">
                   {faq.question}
@@ -504,7 +504,7 @@ export function ProductPage({ product }: { product: Product }) {
                 to="/products/$productId"
                 params={{ productId: item.id }}
                 aria-label={`Découvrir ${item.name}`}
-                className="aspect-square overflow-hidden rounded-[2rem] bg-muted p-6"
+                className="aspect-square overflow-hidden rounded-[2rem] bg-secondary/55 p-6"
               >
                 <img
                   src={item.image}
@@ -520,7 +520,7 @@ export function ProductPage({ product }: { product: Product }) {
               href="https://www.instagram.com/soda_hair_99"
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-5 rounded-lg bg-plum-deep px-6 py-4 text-sm font-semibold text-plum-foreground"
+              className="flex items-center gap-5 rounded-lg bg-plum px-6 py-4 text-sm font-semibold text-plum-foreground"
             >
               <Instagram /> @soda_hair_99 <ArrowUpRight className="h-5 w-5" />
             </a>
@@ -529,7 +529,7 @@ export function ProductPage({ product }: { product: Product }) {
       </main>
 
       <div className="relative z-10 mx-auto -mb-24 max-w-[1216px] px-4">
-        <section className="grid overflow-hidden rounded-3xl bg-orchid-soft bg-[radial-gradient(var(--orchid-dot)_3px,transparent_3px)] bg-size-[20px_20px] md:grid-cols-[1.4fr_1fr]">
+        <section className="grid overflow-hidden rounded-3xl bg-lilac bg-[radial-gradient(var(--accent)_3px,transparent_3px)] bg-size-[20px_20px] md:grid-cols-[1.4fr_1fr]">
           <div className="self-center p-8 sm:p-14">
             <h2 className="font-editorial text-4xl leading-tight sm:text-5xl">
               De beaux cheveux, ça commence avec vous.
@@ -554,11 +554,11 @@ export function ProductPage({ product }: { product: Product }) {
         </section>
       </div>
 
-      <footer className="bg-plum-deep px-4 pt-44 pb-10 text-plum-foreground">
+      <footer className="bg-plum px-4 pt-44 pb-10 text-plum-foreground">
         <div className="mx-auto max-w-[1216px]">
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
             <div>
-              <span className="inline-block rounded-2xl bg-white px-4 py-3">
+              <span className="inline-block rounded-2xl bg-background px-4 py-3">
                 <BrandLogo />
               </span>
               <p className="mt-6 max-w-xs text-lg">Des soins attentionnés au quotidien.</p>
@@ -615,7 +615,7 @@ export function ProductPage({ product }: { product: Product }) {
         </div>
       </footer>
       <Sheet open={bagOpen} onOpenChange={setBagOpen}>
-        <SheetContent className="theme-orchid flex flex-col">
+        <SheetContent className="flex flex-col">
           <SheetHeader>
             <SheetTitle className="font-display text-3xl">Votre panier ({count})</SheetTitle>
             <SheetDescription>Vos soins sélectionnés pour cette visite.</SheetDescription>
@@ -695,7 +695,7 @@ export function ProductPage({ product }: { product: Product }) {
         </SheetContent>
       </Sheet>
       <Dialog open={previewOpen} onOpenChange={setPreviewOpen}>
-        <DialogContent className="theme-orchid">
+        <DialogContent>
           <DialogHeader>
             <DialogTitle className="font-display text-3xl">Votre rituel est prêt</DialogTitle>
             <DialogDescription>
@@ -711,7 +711,7 @@ export function ProductPage({ product }: { product: Product }) {
         </DialogContent>
       </Dialog>
       <Dialog open={zoomOpen} onOpenChange={setZoomOpen}>
-        <DialogContent className="theme-orchid max-w-2xl">
+        <DialogContent className="max-w-2xl">
           <DialogHeader>
             <DialogTitle>{product.name}</DialogTitle>
             <DialogDescription>Détail de l’emballage</DialogDescription>
