@@ -1,6 +1,16 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Bookmark, Instagram, Menu, Minus, Music2, Plus, Search } from "lucide-react";
+import {
+  ArrowRight,
+  Bookmark,
+  Instagram,
+  Menu,
+  Minus,
+  Music2,
+  Plus,
+  Search,
+  ShoppingCart,
+} from "lucide-react";
 import { BrandLogo } from "@/components/site/brand-logo";
 import { ContactInfo } from "@/components/site/contact-info";
 import { OrderDialog } from "@/components/site/order-dialog";
@@ -155,8 +165,9 @@ export function SiteHeader() {
           type="button"
           onClick={() => setBagOpen(true)}
           aria-label={`Ouvrir le panier (${count} articles)`}
-          className={cn(navLink, "cursor-pointer whitespace-nowrap")}
+          className={cn(navLink, "flex cursor-pointer items-center gap-2 whitespace-nowrap")}
         >
+          <ShoppingCart className="h-5 w-5" aria-hidden="true" />
           Panier ({count})
         </button>
       </div>
