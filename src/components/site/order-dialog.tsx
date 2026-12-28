@@ -36,7 +36,7 @@ export function OrderDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] max-w-md overflow-y-auto rounded-2xl">
+      <DialogContent className="max-h-[90vh] max-w-md overflow-y-auto rounded-none">
         <DialogHeader>
           <DialogTitle className="font-display text-3xl text-primary">Votre commande</DialogTitle>
           <DialogDescription className="leading-6">
@@ -74,7 +74,7 @@ export function OrderDialog({
             <label
               key={option.name}
               className={cn(
-                "flex h-14 cursor-pointer items-center gap-3 rounded-xl border bg-white px-4 text-sm font-semibold text-black",
+                "flex h-14 cursor-pointer items-center gap-3 rounded-none border bg-white px-4 text-sm font-semibold text-black",
                 payment === option.name ? "border-primary ring-1 ring-primary" : "border-border",
               )}
             >
@@ -93,12 +93,12 @@ export function OrderDialog({
             </label>
           ))}
         </fieldset>
-        <p className="flex justify-between rounded-xl bg-secondary p-4 text-sm">
+        <p className="flex justify-between rounded-none bg-secondary p-4 text-sm">
           <span>Sous-total</span>
           <strong>{formatPrice(getCartSubtotal(cart, products))}</strong>
         </p>
         {cart.length > 0 && complete ? (
-          <Button asChild className="rounded-full">
+          <Button asChild className="rounded-none">
             <a
               href={buildOrderUrl(cart, payment, { name, address })}
               target="_blank"
@@ -109,7 +109,7 @@ export function OrderDialog({
           </Button>
         ) : (
           <>
-            <Button disabled className="rounded-full">
+            <Button disabled className="rounded-none">
               {cart.length > 0 ? "Commander sur WhatsApp" : "Votre panier est vide"}
             </Button>
             {cart.length > 0 && (

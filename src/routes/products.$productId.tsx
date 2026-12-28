@@ -25,7 +25,7 @@ export const Route = createFileRoute("/products/$productId")({
   notFoundComponent: () => (
     <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-background text-foreground">
       <h1 className="font-display text-5xl">Produit introuvable</h1>
-      <Link to="/" className="text-primary underline">
+      <Link to="/" className="bg-primary px-6 py-3 text-sm text-primary-foreground">
         Retour à la boutique
       </Link>
     </main>
