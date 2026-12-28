@@ -42,6 +42,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { BrandLogo } from "@/components/site/brand-logo";
+import { ContactInfo } from "@/components/site/contact-info";
 import { SenegalFlag } from "@/components/site/senegal-flag";
 import { useShop } from "@/components/site/shop-context";
 import { addCartLine, getCartCount, getCartSubtotal, setCartLineQuantity } from "@/lib/cart";
@@ -1069,6 +1070,7 @@ export function HomePage() {
                 Des soins professionnels pour des cheveux visiblement sains et vos plus belles
                 journées.
               </p>
+              <ContactInfo />
               <div className="mt-6 flex gap-2">
                 {[
                   {
@@ -1160,7 +1162,7 @@ export function HomePage() {
                   </a>
                 </li>
                 <li>
-                  <a className="hover:text-plum-foreground" href="#top">
+                  <a className="hover:text-plum-foreground" href="#contact">
                     Contact
                   </a>
                 </li>
