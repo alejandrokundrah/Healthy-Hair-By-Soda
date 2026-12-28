@@ -2,25 +2,31 @@ import { Banknote } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const wallets = [
-  { name: "Orange Money", image: "/images/orange-money.png" },
-  { name: "Wave", image: "/images/wave.png" },
+  { name: "Orange Money", image: "orange-money" },
+  { name: "Wave", image: "wave" },
 ];
 
-export function PaymentMethods({ className }: { className?: string }) {
+// onDark: bare logos with white lettering, for the footers.
+export function PaymentMethods({ className, onDark }: { className?: string; onDark?: boolean }) {
+  const item = cn(
+    "flex items-center",
+    !onDark && "h-11 rounded-lg border border-border bg-white px-3 text-black",
+  );
   return (
     <div className={cn("text-sm", className)}>
       <p className="font-semibold">Moyens de paiement</p>
-      <ul className="mt-3 flex flex-wrap gap-2">
-        <li className="flex h-11 items-center gap-2 rounded-lg border border-border bg-white px-3 text-xs font-semibold text-black">
-          <Banknote className="h-5 w-5 text-green-700" aria-hidden="true" />
+      <ul className={cn("mt-3 flex flex-wrap items-center", onDark ? "gap-x-5 gap-y-3" : "gap-2")}>
+        <li className={cn(item, "gap-2 text-xs font-semibold", onDark && "w-full")}>
+          <Banknote className="h-5 w-5" aria-hidden="true" />
           Paiement à la livraison
         </li>
         {wallets.map((wallet) => (
-          <li
-            key={wallet.name}
-            className="flex h-11 items-center rounded-lg border border-border bg-white px-3"
-          >
-            <img src={wallet.image} alt={wallet.name} className="h-7 w-auto" />
+          <li key={wallet.name} className={item}>
+            <img
+              src={`/images/${wallet.image}${onDark ? "-light" : ""}.png`}
+              alt={wallet.name}
+              className="h-7 w-auto"
+            />
           </li>
         ))}
       </ul>

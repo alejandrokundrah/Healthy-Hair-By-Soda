@@ -565,7 +565,7 @@ export function ProductPage({ product }: { product: Product }) {
               </span>
               <p className="mt-6 max-w-xs text-lg">Des soins attentionnés au quotidien.</p>
               <ContactInfo />
-              <PaymentMethods className="mt-6" />
+              <PaymentMethods className="mt-6" onDark />
             </div>
             <div>
               <h3 className="font-editorial text-2xl">Produits</h3>

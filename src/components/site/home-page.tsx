@@ -1072,7 +1072,7 @@ export function HomePage() {
                 journées.
               </p>
               <ContactInfo />
-              <PaymentMethods className="mt-6" />
+              <PaymentMethods className="mt-6" onDark />
               <div className="mt-6 flex gap-2">
                 {[
                   {
