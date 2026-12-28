@@ -45,6 +45,7 @@ import { DropletArt, HerbArt, ShowerArt } from "@/components/site/ritual-icons";
 import { BrandLogo } from "@/components/site/brand-logo";
 import { ContactInfo } from "@/components/site/contact-info";
 import { PaymentMethods } from "@/components/site/payment-methods";
+import { OrderDialog } from "@/components/site/order-dialog";
 import { SenegalFlag } from "@/components/site/senegal-flag";
 import { useShop } from "@/components/site/shop-context";
 import { addCartLine, getCartCount, getCartSubtotal, setCartLineQuantity } from "@/lib/cart";
@@ -1473,7 +1474,7 @@ export function HomePage() {
                   Commander <ArrowRight />
                 </Button>
                 <p className="mt-3 text-center text-[0.68rem] text-muted-foreground">
-                  Aperçu de la boutique : le paiement en ligne n’est pas activé.
+                  Commande et paiement confirmés avec vous sur WhatsApp.
                 </p>
               </div>
             </>
@@ -1481,29 +1482,7 @@ export function HomePage() {
         </SheetContent>
       </Sheet>
 
-      <Dialog open={checkoutOpen} onOpenChange={setCheckoutOpen}>
-        <DialogContent className="max-w-md rounded-2xl">
-          <DialogHeader>
-            <DialogTitle className="font-display text-3xl text-primary">
-              Votre rituel est prêt
-            </DialogTitle>
-            <DialogDescription className="pt-2 leading-6">
-              Cette boutique en aperçu n’accepte pas encore les paiements. Vos articles ({cartCount}
-              ) restent dans le panier pendant cette visite.
-            </DialogDescription>
-          </DialogHeader>
-          <PaymentMethods />
-          <div className="rounded-xl bg-secondary p-4 text-sm">
-            <div className="flex justify-between">
-              <span>Sous-total du panier</span>
-              <strong>{formatPrice(subtotal)}</strong>
-            </div>
-          </div>
-          <Button type="button" className="rounded-full" onClick={() => setCheckoutOpen(false)}>
-            Continuer mes achats
-          </Button>
-        </DialogContent>
-      </Dialog>
+      <OrderDialog open={checkoutOpen} onOpenChange={setCheckoutOpen} />
     </div>
   );
 }
