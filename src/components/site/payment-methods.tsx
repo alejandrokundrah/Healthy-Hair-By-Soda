@@ -1,4 +1,3 @@
-import { Banknote } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const wallets = [
@@ -17,7 +16,11 @@ export function PaymentMethods({ className, onDark }: { className?: string; onDa
       <p className="font-semibold">Moyens de paiement</p>
       <ul className={cn("mt-3 flex flex-wrap items-center", onDark ? "gap-x-5 gap-y-3" : "gap-2")}>
         <li className={cn(item, "gap-2 text-xs font-semibold", onDark && "w-full")}>
-          <Banknote className="h-5 w-5" aria-hidden="true" />
+          <img
+            src="/images/cash-on-delivery.png"
+            alt=""
+            className={cn("w-auto", onDark ? "h-12" : "h-9")}
+          />
           Paiement à la livraison
         </li>
         {wallets.map((wallet) => (
