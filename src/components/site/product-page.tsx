@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { DropletArt, HerbArt, ShowerArt } from "@/components/site/ritual-icons";
 import { BrandLogo } from "@/components/site/brand-logo";
+import { ContactInfo } from "@/components/site/contact-info";
 import { SenegalFlag } from "@/components/site/senegal-flag";
 import { useShop } from "@/components/site/shop-context";
 import { Button } from "@/components/ui/button";
@@ -562,6 +563,7 @@ export function ProductPage({ product }: { product: Product }) {
                 <BrandLogo />
               </span>
               <p className="mt-6 max-w-xs text-lg">Des soins attentionnés au quotidien.</p>
+              <ContactInfo />
             </div>
             <div>
               <h3 className="font-editorial text-2xl">Produits</h3>
