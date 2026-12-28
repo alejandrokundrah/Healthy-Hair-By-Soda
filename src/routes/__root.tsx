@@ -4,12 +4,14 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 
+import { useReveal } from "@/hooks/use-reveal";
 import appCss from "../styles.css?url";
 import { CartDrawer } from "@/components/site/site-chrome";
 import { ShopProvider } from "@/components/site/shop-context";
@@ -125,6 +127,8 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  useReveal(pathname);
 
   return (
     <QueryClientProvider client={queryClient}>

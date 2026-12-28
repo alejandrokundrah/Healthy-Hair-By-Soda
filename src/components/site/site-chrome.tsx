@@ -55,7 +55,12 @@ export function ProductCard({
   const { setCart, setBagOpen, wishlist, toggleWishlist } = useShop();
   const saved = wishlist.includes(product.id);
   return (
-    <article className={cn("group relative flex flex-col border border-border", className)}>
+    <article
+      className={cn(
+        "group relative flex flex-col border border-border bg-background transition duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10",
+        className,
+      )}
+    >
       <Link
         to="/products/$productId"
         params={{ productId: product.id }}
@@ -66,7 +71,7 @@ export function ProductCard({
           src={product.image}
           alt=""
           loading="lazy"
-          className="h-full w-full object-contain drop-shadow-lg transition-transform group-hover:scale-105"
+          className="h-full w-full object-contain drop-shadow-lg transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-3"
         />
       </Link>
       <button
@@ -181,7 +186,10 @@ export function SiteHeader() {
           className={cn(navLink, "flex cursor-pointer items-center gap-2 whitespace-nowrap")}
         >
           <ShoppingCart className="h-5 w-5" aria-hidden="true" />
-          Panier ({count})
+          Panier{" "}
+          <span key={count} className={cn("inline-block", count > 0 && "animate-pop text-primary")}>
+            ({count})
+          </span>
         </button>
       </div>
       <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
@@ -217,7 +225,7 @@ export function SiteFooter() {
   const footerTitle = "font-display text-2xl text-brand";
   return (
     <>
-      <section className="bg-brand text-white">
+      <section data-reveal className="bg-brand text-white">
         <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-4 py-12 sm:px-8 md:flex-row md:items-center md:justify-between">
           <h2 className="max-w-md font-display text-4xl leading-tight sm:text-5xl">
             Un conseil pour votre rituel ?
@@ -226,13 +234,14 @@ export function SiteFooter() {
             href={`https://wa.me/${ORDER_WHATSAPP}`}
             target="_blank"
             rel="noreferrer"
-            className="flex h-12 items-center justify-between gap-12 bg-white px-5 text-sm text-primary"
+            className="group flex h-12 items-center justify-between gap-12 bg-white px-5 text-sm text-primary"
           >
-            Écrivez-nous sur WhatsApp <ArrowRight className="h-5 w-5" />
+            Écrivez-nous sur WhatsApp{" "}
+            <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1.5" />
           </a>
         </div>
       </section>
-      <footer>
+      <footer data-reveal>
         <div className="mx-auto grid max-w-[1200px] divide-y divide-border sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
           <div className="px-6 py-10">
             <BrandLogo />
