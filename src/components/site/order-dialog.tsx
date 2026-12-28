@@ -7,6 +7,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { useShop } from "@/components/site/shop-context";
 import { getCartSubtotal } from "@/lib/cart";
 import { buildOrderUrl } from "@/lib/order";
@@ -28,6 +30,9 @@ export function OrderDialog({
 }) {
   const { cart } = useShop();
   const [payment, setPayment] = useState("Paiement à la livraison");
+  const [name, setName] = useState("");
+  const [address, setAddress] = useState("");
+  const complete = name.trim() !== "" && address.trim() !== "";
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -39,6 +44,30 @@ export function OrderDialog({
             confirmons les prix, la livraison et le paiement avec vous.
           </DialogDescription>
         </DialogHeader>
+        <div className="space-y-3">
+          <label className="block text-sm font-semibold">
+            Nom complet
+            <Input
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              autoComplete="name"
+              required
+              className="mt-1 h-11 bg-white text-base font-normal text-black"
+            />
+          </label>
+          <label className="block text-sm font-semibold">
+            Adresse de livraison
+            <Textarea
+              value={address}
+              onChange={(event) => setAddress(event.target.value)}
+              autoComplete="street-address"
+              placeholder="Quartier, rue, ville"
+              required
+              rows={2}
+              className="mt-1 bg-white text-base font-normal text-black"
+            />
+          </label>
+        </div>
         <fieldset className="space-y-2">
           <legend className="mb-2 text-sm font-semibold">Moyen de paiement</legend>
           {options.map((option) => (
@@ -68,16 +97,27 @@ export function OrderDialog({
           <span>Sous-total</span>
           <strong>{formatPrice(getCartSubtotal(cart, products))}</strong>
         </p>
-        {cart.length > 0 ? (
+        {cart.length > 0 && complete ? (
           <Button asChild className="rounded-full">
-            <a href={buildOrderUrl(cart, payment)} target="_blank" rel="noreferrer">
+            <a
+              href={buildOrderUrl(cart, payment, { name, address })}
+              target="_blank"
+              rel="noreferrer"
+            >
               Commander sur WhatsApp
             </a>
           </Button>
         ) : (
-          <Button disabled className="rounded-full">
-            Votre panier est vide
-          </Button>
+          <>
+            <Button disabled className="rounded-full">
+              {cart.length > 0 ? "Commander sur WhatsApp" : "Votre panier est vide"}
+            </Button>
+            {cart.length > 0 && (
+              <p className="text-center text-xs text-muted-foreground">
+                Ajoutez votre nom et votre adresse pour commander.
+              </p>
+            )}
+          </>
         )}
       </DialogContent>
     </Dialog>
