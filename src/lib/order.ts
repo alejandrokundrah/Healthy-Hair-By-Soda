@@ -4,7 +4,9 @@ import { FREE_SHIPPING_FROM, formatPrice, products } from "@/lib/products";
 
 export const ORDER_WHATSAPP = "221774499756";
 
-export function buildOrderMessage(lines: CartLine[], payment: string) {
+export type Customer = { name: string; address: string };
+
+export function buildOrderMessage(lines: CartLine[], payment: string, customer: Customer) {
   const items = lines.flatMap((line) => {
     const product = products.find((item) => item.id === line.productId);
     return product
@@ -20,13 +22,13 @@ export function buildOrderMessage(lines: CartLine[], payment: string) {
     "",
     `Sous-total : ${formatPrice(subtotal)}`,
     subtotal >= FREE_SHIPPING_FROM ? "Livraison : offerte" : "Livraison : frais à confirmer",
-    `Paiement : ${payment}`,
+    `Moyen de paiement : ${payment}`,
     "",
-    "Nom :",
-    "Adresse de livraison :",
+    `Nom : ${customer.name.trim()}`,
+    `Adresse de livraison : ${customer.address.trim()}`,
   ].join("\n");
 }
 
-export function buildOrderUrl(lines: CartLine[], payment: string) {
-  return `https://wa.me/${ORDER_WHATSAPP}?text=${encodeURIComponent(buildOrderMessage(lines, payment))}`;
+export function buildOrderUrl(lines: CartLine[], payment: string, customer: Customer) {
+  return `https://wa.me/${ORDER_WHATSAPP}?text=${encodeURIComponent(buildOrderMessage(lines, payment, customer))}`;
 }
