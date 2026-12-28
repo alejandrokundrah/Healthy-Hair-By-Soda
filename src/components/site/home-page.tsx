@@ -43,6 +43,7 @@ import {
 } from "@/components/ui/sheet";
 import { BrandLogo } from "@/components/site/brand-logo";
 import { ContactInfo } from "@/components/site/contact-info";
+import { PaymentMethods } from "@/components/site/payment-methods";
 import { SenegalFlag } from "@/components/site/senegal-flag";
 import { useShop } from "@/components/site/shop-context";
 import { addCartLine, getCartCount, getCartSubtotal, setCartLineQuantity } from "@/lib/cart";
@@ -1071,6 +1072,7 @@ export function HomePage() {
                 journées.
               </p>
               <ContactInfo />
+              <PaymentMethods className="mt-6" />
               <div className="mt-6 flex gap-2">
                 {[
                   {
@@ -1463,6 +1465,7 @@ export function HomePage() {
               ) restent dans le panier pendant cette visite.
             </DialogDescription>
           </DialogHeader>
+          <PaymentMethods />
           <div className="rounded-xl bg-secondary p-4 text-sm">
             <div className="flex justify-between">
               <span>Sous-total du panier</span>
