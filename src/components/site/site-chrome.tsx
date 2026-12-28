@@ -4,7 +4,6 @@ import {
   ArrowRight,
   Bookmark,
   Instagram,
-  Menu,
   Minus,
   Music2,
   Plus,
@@ -160,7 +159,15 @@ export function SiteHeader() {
           onClick={() => setMenuOpen(true)}
           className="cursor-pointer md:hidden"
         >
-          <Menu />
+          {/* Two uneven bars, in the logo pink */}
+          <svg viewBox="0 0 24 24" className="h-7 w-7 text-brand" aria-hidden="true">
+            <path
+              d="M3 8.5h18M3 15.5h11"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+            />
+          </svg>
         </button>
         <Link to="/" aria-label="Accueil Hair By Soda" className="flex items-center gap-2">
           <BrandLogo />
@@ -186,9 +193,14 @@ export function SiteHeader() {
           className={cn(navLink, "flex cursor-pointer items-center gap-2 whitespace-nowrap")}
         >
           <ShoppingCart className="h-5 w-5" aria-hidden="true" />
-          Panier{" "}
-          <span key={count} className={cn("inline-block", count > 0 && "animate-pop text-primary")}>
-            ({count})
+          <span className="whitespace-nowrap">
+            Panier{" "}
+            <span
+              key={count}
+              className={cn("inline-block", count > 0 && "animate-pop text-primary")}
+            >
+              ({count})
+            </span>
           </span>
         </button>
       </div>
