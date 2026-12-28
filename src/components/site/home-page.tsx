@@ -6,8 +6,10 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  Droplet,
   Heart,
   Instagram,
+  Leaf,
   Menu,
   Minus,
   Music2,
@@ -15,6 +17,7 @@ import {
   Quote,
   Search,
   ShoppingBag,
+  ShowerHead,
   Star,
 } from "lucide-react";
 
@@ -41,7 +44,6 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { DropletArt, HerbArt, ShowerArt } from "@/components/site/ritual-icons";
 import { BrandLogo } from "@/components/site/brand-logo";
 import { ContactInfo } from "@/components/site/contact-info";
 import { PaymentMethods } from "@/components/site/payment-methods";
@@ -412,28 +414,33 @@ export function HomePage() {
               type="button"
               variant="ghost"
               size="icon"
-              className="lg:hidden"
+              className="xl:hidden"
               onClick={() => setMenuOpen(true)}
               aria-label="Ouvrir le menu"
             >
               <Menu />
             </Button>
             <nav
-              className="hidden items-center gap-7 text-xs font-semibold lg:flex"
+              className="hidden items-center text-sm whitespace-nowrap xl:flex"
               aria-label="Navigation principale"
             >
-              <a className="transition hover:text-primary" href="#bestsellers">
-                Boutique
+              <a className="rounded-full bg-primary px-4 py-2 text-primary-foreground" href="#top">
+                Accueil
               </a>
-              <a className="transition hover:text-primary" href="#concerns">
-                Besoins
-              </a>
-              <a className="transition hover:text-primary" href="#about">
-                Notre histoire
-              </a>
-              <a className="transition hover:text-primary" href="#journal">
-                Journal
-              </a>
+              {[
+                { label: "Boutique", href: "#bestsellers" },
+                { label: "Besoins", href: "#concerns" },
+                { label: "Notre histoire", href: "#about" },
+                { label: "Journal", href: "#journal" },
+              ].map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="border-r border-border px-4 text-muted-foreground transition last:border-0 hover:text-primary"
+                >
+                  {item.label}
+                </a>
+              ))}
             </nav>
           </div>
           <Link
@@ -524,47 +531,43 @@ export function HomePage() {
         </section>
 
         <section
-          className="mx-auto grid max-w-6xl grid-cols-1 gap-4 px-4 py-10 sm:grid-cols-3 sm:px-6 sm:py-14"
+          className="mx-auto max-w-[1440px] px-3 py-8 sm:px-6 sm:py-12 lg:px-10"
           aria-label="Nos engagements"
         >
-          {[
-            {
-              title: "Formules inspirées des salons",
-              text: "Les gestes du salon, à la maison.",
-              Art: ShowerArt,
-              tint: "bg-secondary",
-            },
-            {
-              title: "Ingrédients choisis avec soin",
-              text: "Une attention portée à chaque formule.",
-              Art: HerbArt,
-              tint: "bg-mint",
-            },
-            {
-              title: "Pour chaque routine capillaire",
-              text: "Du lavage au coiffage.",
-              Art: DropletArt,
-              tint: "bg-butter",
-            },
-          ].map(({ title, text, Art, tint }) => (
-            <div
-              key={title}
-              className={cn(
-                "flex items-center gap-4 rounded-3xl p-5 sm:flex-col sm:p-7 sm:text-center",
-                tint,
-              )}
-            >
-              <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-background shadow-sm">
-                <Art className="h-9 w-9" />
-              </span>
-              <div>
-                <h3 className="font-display text-2xl leading-tight font-semibold text-foreground">
-                  {title}
-                </h3>
-                <p className="mt-1 text-sm leading-6 text-foreground/70">{text}</p>
-              </div>
-            </div>
-          ))}
+          <ul className="grid divide-y divide-primary/15 rounded-[1.75rem] bg-secondary px-6 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-2 sm:py-8">
+            {[
+              {
+                title: "Formules inspirées des salons",
+                text: "Les gestes du salon, à la maison.",
+                Icon: ShowerHead,
+              },
+              {
+                title: "Ingrédients choisis avec soin",
+                text: "Une attention portée à chaque formule.",
+                Icon: Leaf,
+              },
+              {
+                title: "Pour chaque routine capillaire",
+                text: "Du lavage au coiffage.",
+                Icon: Droplet,
+              },
+            ].map(({ title, text, Icon }) => (
+              <li
+                key={title}
+                className="flex items-center gap-4 py-6 sm:flex-col sm:px-6 sm:py-0 sm:text-center"
+              >
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                  <Icon className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 className="font-display text-xl leading-tight font-semibold text-primary">
+                    {title}
+                  </h3>
+                  <p className="mt-1 text-xs leading-5 text-muted-foreground">{text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section id="bestsellers" className="scroll-mt-28 py-16 sm:py-20">
