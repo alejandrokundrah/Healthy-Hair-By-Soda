@@ -25,7 +25,7 @@ export function ShopPage() {
     <div className="min-h-screen overflow-x-clip bg-background">
       <SiteHeader />
       <main className="mx-auto max-w-[1200px] px-4 pt-6 pb-16 sm:px-8">
-        <h1 className="font-display text-4xl uppercase sm:text-5xl">Boutique</h1>
+        <h1 className="animate-rise font-display text-4xl uppercase sm:text-5xl">Boutique</h1>
         <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">
           Tous les soins Hair By Soda, pour laver, hydrater et nourrir vos cheveux.
         </p>
@@ -66,7 +66,10 @@ export function ShopPage() {
         <p className="mt-4 text-xs text-muted-foreground" aria-live="polite">
           {shown.length} produit{shown.length > 1 ? "s" : ""}
         </p>
-        <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+        <div
+          key={filter + sort}
+          className="animate-rise mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3"
+        >
           {shown.map((product) => (
             <ProductCard key={product.id} product={product} showDescription />
           ))}

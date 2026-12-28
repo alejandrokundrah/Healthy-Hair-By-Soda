@@ -124,38 +124,48 @@ export function HomePage() {
           <div className="border border-border p-3">
             <div className="grid items-center gap-8 bg-secondary p-6 sm:p-12 lg:grid-cols-2">
               <div>
-                <p className="text-sm text-secondary-foreground">
+                <p className="animate-rise text-sm text-secondary-foreground">
                   Des soins de salon, pensés pour vous
                 </p>
-                <h1 className="mt-4 font-display text-5xl leading-none uppercase sm:text-6xl">
+                <h1 className="animate-rise [animation-delay:120ms] mt-4 font-display text-5xl leading-none uppercase sm:text-6xl">
                   La beauté rend le monde <span className="text-brand italic">parfait.</span>
                 </h1>
-                <p className="mt-5 max-w-md text-sm leading-6 text-muted-foreground">
+                <p className="animate-rise [animation-delay:240ms] mt-5 max-w-md text-sm leading-6 text-muted-foreground">
                   Des soins attentionnés pour un cuir chevelu plus sain, des longueurs plus douces
                   et vos plus beaux cheveux.
                 </p>
-                <Button asChild className="mt-7 h-12 rounded-none px-8">
+                <Button
+                  asChild
+                  className="animate-rise [animation-delay:360ms] mt-7 h-12 rounded-none px-8"
+                >
                   <a href="#bestsellers">
                     Voir les best-sellers <ArrowRight />
                   </a>
                 </Button>
               </div>
               <div className="flex h-72 items-end justify-center gap-6 sm:h-[26rem]">
-                <img
-                  src={products[1]?.image}
-                  alt="Hair By Soda Shampoing Botanic"
-                  fetchPriority="high"
-                  className="h-full min-w-0 object-contain drop-shadow-xl"
-                />
-                <img
-                  src={products[0]?.image}
-                  alt="Hair By Soda Macérat Huileux"
-                  className="h-4/5 min-w-0 object-contain drop-shadow-xl"
-                />
+                <div className="animate-rise [animation-delay:200ms] flex h-full min-w-0 justify-center">
+                  <img
+                    src={products[1]?.image}
+                    alt="Hair By Soda Shampoing Botanic"
+                    fetchPriority="high"
+                    className="animate-float h-full min-w-0 object-contain drop-shadow-xl"
+                  />
+                </div>
+                <div className="animate-rise [animation-delay:400ms] flex h-4/5 min-w-0 justify-center">
+                  <img
+                    src={products[0]?.image}
+                    alt="Hair By Soda Macérat Huileux"
+                    className="animate-float [animation-delay:-2.5s] h-full min-w-0 object-contain drop-shadow-xl"
+                  />
+                </div>
               </div>
             </div>
           </div>
-          <ul className="grid divide-y divide-border border-x border-b border-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <ul
+            data-reveal
+            className="grid divide-y divide-border border-x border-b border-border sm:grid-cols-3 sm:divide-x sm:divide-y-0"
+          >
             {promises.map(({ title: name, text, Icon }) => (
               <li key={name} className="flex items-center gap-4 p-5">
                 <Icon
@@ -172,7 +182,7 @@ export function HomePage() {
           </ul>
         </section>
 
-        <section id="bestsellers" className={section}>
+        <section data-reveal id="bestsellers" className={section}>
           <div className="flex items-center justify-between gap-4">
             <h2 className={title}>Best-sellers</h2>
             <div className="flex gap-4">
@@ -216,7 +226,7 @@ export function HomePage() {
           </div>
         </section>
 
-        <section id="concerns" className={cn(section, "border-t border-border")}>
+        <section data-reveal id="concerns" className={cn(section, "border-t border-border")}>
           <h2 className={title}>Choisir selon vos besoins</h2>
           <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
             {concerns.map((item) => (
@@ -244,7 +254,7 @@ export function HomePage() {
           </div>
         </section>
 
-        <section id="favourites" className={cn(section, "border-t border-border")}>
+        <section data-reveal id="favourites" className={cn(section, "border-t border-border")}>
           <h2 className={title}>Tous nos soins</h2>
           <div className="mt-6 flex flex-wrap gap-2">
             {["Tous les cheveux", ...concerns.map((item) => item.name)].map((name) => (
@@ -264,7 +274,10 @@ export function HomePage() {
               </button>
             ))}
           </div>
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          <div
+            key={concern}
+            className="animate-rise mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4"
+          >
             {filtered.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
@@ -278,7 +291,7 @@ export function HomePage() {
           </Button>
         </section>
 
-        <section id="about" className={cn(section, "border-t border-border")}>
+        <section data-reveal id="about" className={cn(section, "border-t border-border")}>
           <div className="grid gap-8 md:grid-cols-2 md:items-center">
             <img
               src={salonImage}
@@ -302,7 +315,7 @@ export function HomePage() {
           </div>
         </section>
 
-        <section id="faq" className={cn(section, "max-w-3xl border-t border-border")}>
+        <section data-reveal id="faq" className={cn(section, "max-w-3xl border-t border-border")}>
           <h2 className={cn(title, "text-center")}>Questions fréquentes</h2>
           <Accordion type="single" collapsible className="mt-8 space-y-3">
             {faqs.map((faq, index) => (

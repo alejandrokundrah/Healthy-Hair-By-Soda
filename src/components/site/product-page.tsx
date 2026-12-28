@@ -86,7 +86,7 @@ export function ProductPage({ product }: { product: Product }) {
         </nav>
 
         <section className="mx-auto grid max-w-[1200px] gap-10 px-4 pt-6 pb-16 sm:px-8 lg:grid-cols-2 lg:gap-14">
-          <div className="min-w-0 self-start">
+          <div className="animate-rise min-w-0 self-start">
             <div className="border border-border p-3">
               <button
                 type="button"
@@ -130,7 +130,7 @@ export function ProductPage({ product }: { product: Product }) {
             </div>
           </div>
 
-          <div className="min-w-0">
+          <div className="animate-rise min-w-0 [animation-delay:150ms]">
             <div className="flex items-start justify-between gap-4">
               <h1 className="font-display text-4xl leading-tight uppercase sm:text-5xl">
                 {product.name}
@@ -224,7 +224,7 @@ export function ProductPage({ product }: { product: Product }) {
           </div>
         </section>
 
-        <section className="border-t border-border">
+        <section data-reveal className="border-t border-border">
           <div className="mx-auto max-w-[1200px] px-4 py-16 sm:px-8">
             <div className="flex items-center justify-between gap-4">
               <h2 className="font-display text-3xl sm:text-4xl">Vous aimerez aussi</h2>
