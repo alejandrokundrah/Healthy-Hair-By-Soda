@@ -41,8 +41,10 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
+import { DropletArt, HerbArt, ShowerArt } from "@/components/site/ritual-icons";
 import { BrandLogo } from "@/components/site/brand-logo";
 import { ContactInfo } from "@/components/site/contact-info";
+import { PaymentMethods } from "@/components/site/payment-methods";
 import { SenegalFlag } from "@/components/site/senegal-flag";
 import { useShop } from "@/components/site/shop-context";
 import { addCartLine, getCartCount, getCartSubtotal, setCartLineQuantity } from "@/lib/cart";
@@ -521,19 +523,45 @@ export function HomePage() {
         </section>
 
         <section
-          className="mx-auto grid max-w-6xl grid-cols-1 gap-5 px-6 py-10 text-center sm:grid-cols-3 sm:py-12"
+          className="mx-auto grid max-w-6xl grid-cols-1 gap-4 px-4 py-10 sm:grid-cols-3 sm:px-6 sm:py-14"
           aria-label="Nos engagements"
         >
           {[
-            "Formules inspirées des salons",
-            "Ingrédients choisis avec soin",
-            "Pour chaque routine capillaire",
-          ].map((item) => (
+            {
+              title: "Formules inspirées des salons",
+              text: "Les gestes du salon, à la maison.",
+              Art: ShowerArt,
+              tint: "bg-secondary",
+            },
+            {
+              title: "Ingrédients choisis avec soin",
+              text: "Une attention portée à chaque formule.",
+              Art: HerbArt,
+              tint: "bg-mint",
+            },
+            {
+              title: "Pour chaque routine capillaire",
+              text: "Du lavage au coiffage.",
+              Art: DropletArt,
+              tint: "bg-butter",
+            },
+          ].map(({ title, text, Art, tint }) => (
             <div
-              key={item}
-              className="flex items-center justify-center gap-2 text-xs font-semibold tracking-wide text-muted-foreground"
+              key={title}
+              className={cn(
+                "flex items-center gap-4 rounded-3xl p-5 sm:flex-col sm:p-7 sm:text-center",
+                tint,
+              )}
             >
-              <Check className="h-4 w-4 text-primary" /> {item}
+              <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-background shadow-sm">
+                <Art className="h-9 w-9" />
+              </span>
+              <div>
+                <h3 className="font-display text-2xl leading-tight font-semibold text-foreground">
+                  {title}
+                </h3>
+                <p className="mt-1 text-sm leading-6 text-foreground/70">{text}</p>
+              </div>
             </div>
           ))}
         </section>
@@ -1071,6 +1099,7 @@ export function HomePage() {
                 journées.
               </p>
               <ContactInfo />
+              <PaymentMethods className="mt-6" onDark />
               <div className="mt-6 flex gap-2">
                 {[
                   {
@@ -1463,6 +1492,7 @@ export function HomePage() {
               ) restent dans le panier pendant cette visite.
             </DialogDescription>
           </DialogHeader>
+          <PaymentMethods />
           <div className="rounded-xl bg-secondary p-4 text-sm">
             <div className="flex justify-between">
               <span>Sous-total du panier</span>
