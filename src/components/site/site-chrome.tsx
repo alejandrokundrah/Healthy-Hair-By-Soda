@@ -36,7 +36,6 @@ const socialLinks = [
 ];
 
 const navLinks = [
-  { label: "Boutique", hash: "bestsellers" },
   { label: "Besoins", hash: "concerns" },
   { label: "À propos", hash: "about" },
   { label: "Questions", hash: "faq" },
@@ -44,7 +43,15 @@ const navLinks = [
 
 const navLink = "text-sm text-muted-foreground hover:text-primary";
 
-export function ProductCard({ product, className }: { product: Product; className?: string }) {
+export function ProductCard({
+  product,
+  className,
+  showDescription,
+}: {
+  product: Product;
+  className?: string;
+  showDescription?: boolean;
+}) {
   const { setCart, setBagOpen, wishlist, toggleWishlist } = useShop();
   const saved = wishlist.includes(product.id);
   return (
@@ -74,6 +81,9 @@ export function ProductCard({ product, className }: { product: Product; classNam
       <div className="flex flex-1 flex-col p-3 sm:p-4">
         <h3 className="text-sm uppercase">{product.name}</h3>
         <p className="mt-1 text-xs text-muted-foreground">{product.size}</p>
+        {showDescription && (
+          <p className="mt-2 text-xs leading-5 text-muted-foreground">{product.description}</p>
+        )}
         <p className="mt-2 mb-3 font-bold">{formatPrice(product.price)}</p>
         <Button
           variant="outline"
@@ -153,6 +163,9 @@ export function SiteHeader() {
         </Link>
       </div>
       <nav aria-label="Navigation principale" className="hidden gap-9 md:flex">
+        <Link to="/boutique" className={navLink} activeProps={{ className: "text-primary" }}>
+          Boutique
+        </Link>
         {navLinks.map((item) => (
           <Link key={item.hash} to="/" hash={item.hash} className={navLink}>
             {item.label}
@@ -179,6 +192,9 @@ export function SiteHeader() {
           </SheetHeader>
           <div className="space-y-5 px-6">
             {search}
+            <Link to="/boutique" onClick={() => setMenuOpen(false)} className="block text-lg">
+              Boutique
+            </Link>
             {navLinks.map((item) => (
               <Link
                 key={item.hash}
@@ -238,7 +254,9 @@ export function SiteFooter() {
             </div>
           </div>
           <div className="px-6 py-10 text-center">
-            <h3 className={footerTitle}>Boutique</h3>
+            <h3 className={footerTitle}>
+              <Link to="/boutique">Boutique</Link>
+            </h3>
             <ul className="mt-5 space-y-3 text-sm">
               {products.map((item) => (
                 <li key={item.id}>

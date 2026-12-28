@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Droplet, Leaf, Plus, ShowerHead } from "lucide-react";
 import { useShop } from "@/components/site/shop-context";
 import { ProductCard, SiteFooter, SiteHeader } from "@/components/site/site-chrome";
@@ -201,6 +202,17 @@ export function HomePage() {
                 className="w-[65vw] max-w-[260px] shrink-0 snap-start"
               />
             ))}
+          </div>
+          <div className="mt-8 flex justify-center">
+            <Button
+              asChild
+              variant="outline"
+              className="rounded-none border-primary bg-transparent"
+            >
+              <Link to="/boutique">
+                Voir toute la boutique <ArrowRight />
+              </Link>
+            </Button>
           </div>
         </section>
 
