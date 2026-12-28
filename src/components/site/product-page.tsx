@@ -20,6 +20,7 @@ import { DropletArt, HerbArt, ShowerArt } from "@/components/site/ritual-icons";
 import { BrandLogo } from "@/components/site/brand-logo";
 import { ContactInfo } from "@/components/site/contact-info";
 import { PaymentMethods } from "@/components/site/payment-methods";
+import { OrderDialog } from "@/components/site/order-dialog";
 import { SenegalFlag } from "@/components/site/senegal-flag";
 import { useShop } from "@/components/site/shop-context";
 import { Button } from "@/components/ui/button";
@@ -130,17 +131,17 @@ export function ProductPage({ product }: { product: Product }) {
     {
       question: "Où trouver la liste des ingrédients ?",
       answer:
-        "Consultez la liste sur l’emballage. La liste complète et vérifiée n’est pas encore disponible sur cet aperçu.",
+        "Consultez la liste sur l’emballage. La liste complète et vérifiée n’est pas encore disponible sur ce site.",
     },
     {
       question: "Puis-je commander maintenant ?",
       answer:
-        "Cette boutique est un aperçu. Vous pouvez découvrir les produits et remplir votre panier, mais le paiement et la commande ne sont pas encore activés.",
+        "Oui, sur WhatsApp. Ajoutez vos produits au panier, choisissez un moyen de paiement et envoyez votre commande. Nous confirmons la suite avec vous.",
     },
     {
       question: "Les prix sont-ils définitifs ?",
       answer:
-        "Les prix affichés en FCFA sont indicatifs. Hair By Soda confirmera les prix définitifs avant l’ouverture des commandes.",
+        "Les prix affichés en FCFA sont indicatifs. Hair By Soda confirmera les prix définitifs lors de votre commande.",
     },
   ];
   return (
@@ -314,8 +315,7 @@ export function ProductPage({ product }: { product: Product }) {
             <p className="mt-7 text-lg">Prix</p>
             <p className="mt-1 text-2xl font-semibold">{formatPrice(product.price)}</p>
             <p className="mt-4 text-sm text-muted-foreground">
-              Prix indicatif. Les frais de livraison seront confirmés avant l’ouverture des
-              commandes.
+              Prix indicatif. Les frais de livraison seront confirmés lors de votre commande.
             </p>
             <p className="mt-6 text-lg">Format :</p>
             <span className="mt-3 inline-flex rounded-full bg-primary px-5 py-3 text-sm text-primary-foreground">
@@ -367,7 +367,7 @@ export function ProductPage({ product }: { product: Product }) {
                 setPreviewOpen(true);
               }}
             >
-              Aperçu de la commande <ShoppingBag className="h-4 w-4" />
+              Commander <ShoppingBag className="h-4 w-4" />
             </Button>
             <p className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-1 text-base">
               <span>Soins inspirés des salons</span>
@@ -693,28 +693,12 @@ export function ProductPage({ product }: { product: Product }) {
                 setPreviewOpen(true);
               }}
             >
-              Aperçu de la commande <ArrowRight />
+              Commander <ArrowRight />
             </Button>
           </div>
         </SheetContent>
       </Sheet>
-      <Dialog open={previewOpen} onOpenChange={setPreviewOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle className="font-display text-3xl">Votre rituel est prêt</DialogTitle>
-            <DialogDescription>
-              Cette boutique en aperçu n’accepte pas encore les paiements. Vos articles ({count})
-              restent dans le panier pendant cette visite.
-            </DialogDescription>
-          </DialogHeader>
-          <PaymentMethods />
-          <p className="flex justify-between rounded-xl bg-secondary p-4">
-            <span>Sous-total du panier</span>
-            <strong>{formatPrice(subtotal)}</strong>
-          </p>
-          <Button onClick={() => setPreviewOpen(false)}>Continuer mes achats</Button>
-        </DialogContent>
-      </Dialog>
+      <OrderDialog open={previewOpen} onOpenChange={setPreviewOpen} />
       <Dialog open={zoomOpen} onOpenChange={setZoomOpen}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>

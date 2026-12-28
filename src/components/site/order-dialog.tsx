@@ -1,0 +1,85 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { useShop } from "@/components/site/shop-context";
+import { getCartSubtotal } from "@/lib/cart";
+import { buildOrderUrl } from "@/lib/order";
+import { formatPrice, products } from "@/lib/products";
+import { cn } from "@/lib/utils";
+
+const options = [
+  { name: "Paiement à la livraison", image: "cash-on-delivery" },
+  { name: "Orange Money", image: "orange-money" },
+  { name: "Wave", image: "wave" },
+];
+
+export function OrderDialog({
+  open,
+  onOpenChange,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
+  const { cart } = useShop();
+  const [payment, setPayment] = useState("Paiement à la livraison");
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="max-h-[90vh] max-w-md overflow-y-auto rounded-2xl">
+        <DialogHeader>
+          <DialogTitle className="font-display text-3xl text-primary">Votre commande</DialogTitle>
+          <DialogDescription className="leading-6">
+            Choisissez un moyen de paiement, puis envoyez-nous votre commande sur WhatsApp. Nous
+            confirmons les prix, la livraison et le paiement avec vous.
+          </DialogDescription>
+        </DialogHeader>
+        <fieldset className="space-y-2">
+          <legend className="mb-2 text-sm font-semibold">Moyen de paiement</legend>
+          {options.map((option) => (
+            <label
+              key={option.name}
+              className={cn(
+                "flex h-14 cursor-pointer items-center gap-3 rounded-xl border bg-white px-4 text-sm font-semibold text-black",
+                payment === option.name ? "border-primary ring-1 ring-primary" : "border-border",
+              )}
+            >
+              <input
+                type="radio"
+                name="payment"
+                value={option.name}
+                checked={payment === option.name}
+                onChange={() => setPayment(option.name)}
+                className="accent-primary"
+              />
+              <img src={`/images/${option.image}.png`} alt="" className="h-8 w-auto" />
+              <span className={cn(option.image !== "cash-on-delivery" && "sr-only")}>
+                {option.name}
+              </span>
+            </label>
+          ))}
+        </fieldset>
+        <p className="flex justify-between rounded-xl bg-secondary p-4 text-sm">
+          <span>Sous-total</span>
+          <strong>{formatPrice(getCartSubtotal(cart, products))}</strong>
+        </p>
+        {cart.length > 0 ? (
+          <Button asChild className="rounded-full">
+            <a href={buildOrderUrl(cart, payment)} target="_blank" rel="noreferrer">
+              Commander sur WhatsApp
+            </a>
+          </Button>
+        ) : (
+          <Button disabled className="rounded-full">
+            Votre panier est vide
+          </Button>
+        )}
+      </DialogContent>
+    </Dialog>
+  );
+}
