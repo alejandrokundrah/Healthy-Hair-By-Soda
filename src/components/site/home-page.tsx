@@ -414,28 +414,33 @@ export function HomePage() {
               type="button"
               variant="ghost"
               size="icon"
-              className="lg:hidden"
+              className="xl:hidden"
               onClick={() => setMenuOpen(true)}
               aria-label="Ouvrir le menu"
             >
               <Menu />
             </Button>
             <nav
-              className="hidden items-center gap-7 text-xs font-semibold lg:flex"
+              className="hidden items-center text-sm whitespace-nowrap xl:flex"
               aria-label="Navigation principale"
             >
-              <a className="transition hover:text-primary" href="#bestsellers">
-                Boutique
+              <a className="rounded-full bg-primary px-4 py-2 text-primary-foreground" href="#top">
+                Accueil
               </a>
-              <a className="transition hover:text-primary" href="#concerns">
-                Besoins
-              </a>
-              <a className="transition hover:text-primary" href="#about">
-                Notre histoire
-              </a>
-              <a className="transition hover:text-primary" href="#journal">
-                Journal
-              </a>
+              {[
+                { label: "Boutique", href: "#bestsellers" },
+                { label: "Besoins", href: "#concerns" },
+                { label: "Notre histoire", href: "#about" },
+                { label: "Journal", href: "#journal" },
+              ].map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="border-r border-border px-4 text-muted-foreground transition last:border-0 hover:text-primary"
+                >
+                  {item.label}
+                </a>
+              ))}
             </nav>
           </div>
           <Link
