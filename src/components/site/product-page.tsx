@@ -42,7 +42,7 @@ export function ProductPage({ product }: { product: Product }) {
     });
   };
   const tabs = [
-    { value: "description", label: "Description", paragraphs: [product.description] },
+    { value: "description", label: "Description", paragraphs: product.details },
     {
       value: "utilisation",
       label: "Utilisation",
@@ -78,7 +78,7 @@ export function ProductPage({ product }: { product: Product }) {
             Accueil
           </Link>
           <ChevronRight className="h-3 w-3" />
-          <Link to="/" hash="bestsellers" className="hover:text-primary">
+          <Link to="/boutique" className="hover:text-primary">
             Boutique
           </Link>
           <ChevronRight className="h-3 w-3" />
@@ -152,6 +152,8 @@ export function ProductPage({ product }: { product: Product }) {
             <p className="mt-3 inline-block bg-secondary px-3 py-1.5 text-xs text-secondary-foreground">
               Prix indicatif, livraison confirmée à la commande
             </p>
+
+            <p className="mt-5 leading-7">{product.description}</p>
 
             <p className="mt-7 text-sm text-muted-foreground">Quantité</p>
             <div className="mt-2 inline-flex h-11 items-center rounded-full bg-secondary">
@@ -260,7 +262,7 @@ export function ProductPage({ product }: { product: Product }) {
                 variant="outline"
                 className="rounded-none border-primary bg-transparent"
               >
-                <Link to="/" hash="bestsellers">
+                <Link to="/boutique">
                   Tous les produits <ArrowRight />
                 </Link>
               </Button>
